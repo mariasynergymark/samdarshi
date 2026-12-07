@@ -153,6 +153,8 @@ footer{padding:22px 0 34px;text-align:center;color:var(--mute);font-size:13.5px}
 .split{display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden}.split.rev{grid-template-columns:1.1fr .9fr}.split.rev>img{order:2}
 .split>img{width:100%;height:100%;object-fit:cover;min-height:360px}.split .in{padding:30px 30px 28px}
 @media (max-width:760px){.split,.split.rev{grid-template-columns:minmax(0,1fr)}.split.rev>img{order:0}.split>img{min-height:0;aspect-ratio:4/3}.split .in{padding:22px 20px}}
+.chat{display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;background:var(--peach);color:#fff;border-radius:20px;padding:16px 20px;margin:0 auto 22px;max-width:560px;box-shadow:0 10px 24px rgba(203,124,102,.3);transition:transform .15s}.chat:hover{transform:translateY(-2px)}.chat svg{flex:none}.chat b{display:block;font-size:17px}.chat small{display:block;font-size:14px;opacity:.9}.chat .go{margin-left:auto;font-weight:600;white-space:nowrap;background:#fff;color:var(--peach-d);border-radius:999px;padding:8px 14px}
+@media (max-width:480px){.chat{flex-wrap:wrap;gap:10px}.chat svg{display:none}.chat .go{margin-left:0}}
 </style>
 </head>
 <body>
@@ -259,7 +261,8 @@ footer{padding:22px 0 34px;text-align:center;color:var(--mute);font-size:13.5px}
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="contact card">
- <h2><span data-l="en">Book your place <em>or ask a question</em></span><span data-l="ru">Записаться <em>или задать вопрос</em></span></h2>
+ <a class="chat only-ru" href="https://t.me/+olOtnY7j9k00NjVi" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5c2.2.3 3.6 1.8 4 4.5"/></svg><span><b>Чат участников поездки в Индию</b><small>Вся информация по поездке и ашраму</small></span><span class="go">Вступить →</span></a>
+  <h2><span data-l="en">Book your place <em>or ask a question</em></span><span data-l="ru">Записаться <em>или задать вопрос</em></span></h2>
  <a class="tel" id="tel" href="tel:+79645520306"><span data-l="en">+91 97839 72339</span><span data-l="ru">+7 964 552-03-06</span></a>
  <p class="note" style="margin-top:10px"><span data-l="en">WhatsApp</span><span data-l="ru">WhatsApp / Telegram</span></p>
  <div class="row">
