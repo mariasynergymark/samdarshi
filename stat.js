@@ -1,4 +1,4 @@
-/* Счётчик: заходы и нажатия на кнопки. Без cookies, личные данные не собираются. */
+/* Счётчик: заходы, нажатия, до какого блока долистали и сколько пробыли. Без cookies, имён и IP нет. */
 (function () {
   var API = 'https://samdarshi-mariasynergymark.waw0.amvera.tech/e';
   if (!/(^|\.)samdarshi\.space$/.test(location.hostname)) return;
@@ -62,5 +62,34 @@
     var el = e.target.closest && e.target.closest('a,button');
     if (el) { var d = describe(el); send('click', d[0], d[1]); }
   }, true);
-  send('view');
+  /* открытие страницы; вместе с ним часовой пояс (для страны) и язык браузера */
+  var zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  send('view', zone + '|' + (navigator.language || ''));
+
+  /* до каких блоков долистали */
+  var SECTIONS = { master: 'О Мастере', satsang: 'Что такое сатсанг', events: 'Программы в Ришикеше',
+    'first-step': 'Первый шаг к Самадхи', rooms: 'Комнаты', address: 'Как нас найти', goa: 'Сезон в Гоа',
+    online: 'Онлайн-медитация', contact: 'Записаться (конец страницы)', retreats: 'Ретриты в Гоа',
+    place: 'Место в Гоа', schedule: 'Расписание в Гоа', birthday: 'День рождения Мастера' };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (x) {
+        if (x.isIntersecting) { io.unobserve(x.target); send('click', SECTIONS[x.target.id], 'sec'); }
+      });
+    }, { rootMargin: '0px 0px -35% 0px' });
+    Object.keys(SECTIONS).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  /* сколько секунд страница была на экране */
+  var since = document.visibilityState === 'visible' ? Date.now() : 0;
+  function pause() {
+    if (!since) return;
+    var sec = Math.round((Date.now() - since) / 1000); since = 0;
+    if (sec >= 1) send('click', String(Math.min(sec, 3600)), 'leave');
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') since = Date.now(); else pause();
+  });
+  window.addEventListener('pagehide', pause);
 })();

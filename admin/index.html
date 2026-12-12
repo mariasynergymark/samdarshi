@@ -9,28 +9,56 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-:root{--bg:#faf6f1;--card:#fff;--ink:#2b2622;--mut:#7a7068;--line:#eadfd3;--acc:#c5643c}
-@media(prefers-color-scheme:dark){:root{--bg:#1c1917;--card:#27221f;--ink:#f3ede6;--mut:#a89d93;--line:#3a332e;--acc:#e58a62}}
+:root{--bg:#f7f2ec;--card:#fff;--ink:#2b2622;--mut:#766c63;--line:#e8ddd1;--acc:#c5643c;--soft:#f3e2d8}
+@media(prefers-color-scheme:dark){:root{--bg:#191614;--card:#24201d;--ink:#f3ede6;--mut:#a99e94;--line:#3a332e;--acc:#d9764c;--soft:#3a2a22}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Jost,system-ui,sans-serif}
-main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:28px;margin:0 0 14px}h2{font-size:18px;margin:26px 0 8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{font:inherit;min-height:40px;padding:6px 16px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.card b{display:block;font-size:34px;line-height:1.1}.card span{color:var(--mut);font-size:14px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-td,th{padding:8px 12px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-th{color:var(--mut);font-weight:400;font-size:13px;border-top:0}td:first-child,th:first-child{text-align:left}
-.bar{height:6px;border-radius:4px;background:var(--acc);margin-top:4px}
-.mut{color:var(--mut)}#msg{margin-top:12px}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 56px}h1{font-size:28px;margin:0}
+h2{font-size:21px;margin:0 0 4px}h3{font-size:16px;margin:20px 0 2px;color:var(--acc)}
+.mut{color:var(--mut)}.small{font-size:14px;color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0 6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}
+input[type=date],button{font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.tiles .box{margin:0}.tiles b{display:block;font-size:38px;line-height:1.1;font-weight:600}.tiles span{color:var(--mut);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
+.page{border-top:5px solid var(--acc)}
+.nums{display:flex;gap:28px;margin-top:8px}.nums b{display:block;font-size:34px;line-height:1.1;font-weight:600}.nums span{font-size:14px;color:var(--mut)}
+.row{padding:7px 0 0}.row .t{display:flex;justify-content:space-between;gap:12px;font-size:15px}.row .t span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.row.zero{color:var(--mut)}
+.track{height:6px;background:var(--soft);border-radius:4px;margin-top:4px}.fill{height:6px;background:var(--acc);border-radius:4px}
+.main-box{border-left:5px solid var(--acc)}.main-box ul{margin:8px 0 0;padding-left:20px}.main-box li{margin:6px 0}
+.chart{display:flex;align-items:flex-end;gap:2px;height:140px;margin-top:22px;border-bottom:1px solid var(--line)}
+.col{flex:1;min-width:2px;max-width:56px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.col i{display:block;background:var(--acc);border-radius:4px 4px 0 0}.col:hover i,.col:focus i{filter:brightness(1.2)}
+.col em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--mut)}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px;display:none;z-index:9}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:8px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+th{color:var(--mut);font-weight:400;font-size:13px;border-top:0}td:first-child,th:first-child{text-align:left;padding-left:0}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+summary b{font-weight:600}.badge{background:var(--acc);color:#fff;border-radius:20px;padding:1px 10px;font-size:13px}
+@media(max-width:700px){.bar{position:static}}
+ol{list-style:none;margin:8px 0 0;padding:0}ol li{display:flex;gap:12px;padding:3px 0;font-size:15px}
+ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-weight:600}
 </style>
 </head>
 <body>
 <main>
-<h1>Статистика samdarshi.space</h1>
-<div class="tabs" id="tabs"></div>
-<p class="mut" id="msg">Загружаю…</p>
+<h1>Статистика сайта</h1>
+<div class="bar">
+  <label>с <input type="date" id="from"></label>
+  <label>по <input type="date" id="to"></label>
+  <button type="button" data-q="0">Сегодня</button>
+  <button type="button" data-q="1">Вчера</button>
+  <button type="button" data-q="all">Всё время</button>
+  <button type="button" id="reload">Обновить</button>
+</div>
+<p class="small" id="msg">Загружаю…</p>
 <div id="out"></div>
 </main>
+<div id="tip"></div>
 <script>
 (function () {
   var API = 'https://samdarshi-mariasynergymark.waw0.amvera.tech/stats';
@@ -38,82 +66,278 @@ th{color:var(--mut);font-weight:400;font-size:13px;border-top:0}td:first-child,t
   try {
     if (key) { localStorage.setItem('adm', key); history.replaceState(null, '', location.pathname); }
     else key = localStorage.getItem('adm') || '';
+    if (key) localStorage.setItem('no-stat', '1');
   } catch (e) {}
-  var msg = document.getElementById('msg'), out = document.getElementById('out'), events = [], days = 7;
-  var PERIODS = [[1, 'Сегодня'], [7, '7 дней'], [30, '30 дней'], [0, 'Всё время']];
+  var $ = function (id) { return document.getElementById(id); };
+  var out = $('out'), msg = $('msg'), tip = $('tip'), events = [], sessions = [], onlyWrote = false, shown = 30;
   var NEED = 'Откройте эту страницу по ссылке из бота: напишите @MasterSamdarshibot команду /stats.';
+  /* названия программ берём с самих страниц, чтобы нулевые тоже были видны */
+  var PROGRAMS = { 'Главная': [], 'Гоа': [] };
 
-  function el(tag, text, cls) { var e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
-  function day(ts) { return new Date(ts * 1000).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Moscow' }); }
-  function people(list) { var s = {}; list.forEach(function (e) { s[e.v] = 1; }); return Object.keys(s).length; }
-  function group(list, fn) { var m = new Map(); list.forEach(function (e) { var k = fn(e); if (!m.has(k)) m.set(k, []); m.get(k).push(e); }); return Array.from(m); }
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function add(p) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) p.appendChild(arguments[i]); return p; }
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function day(ts) { return iso(new Date(ts * 1000)); }
+  function human(s) { return s.slice(8) + '.' + s.slice(5, 7); }
+  function clock(ts) { return new Date(ts * 1000).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
+  function dur(s) { return s < 60 ? s + ' с' : Math.floor(s / 60) + ' мин ' + (s % 60) + ' с'; }
+  function pct(a, b) { return b ? Math.round(100 * a / b) + '%' : '—'; }
+  function plural(n, one, few, many) { var a = n % 10, b = n % 100; return n + ' ' + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many); }
+  function who(n) { return plural(n, 'человек', 'человека', 'человек'); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function uniq(list) { var m = {}; list.forEach(function (x) { m[x.v] = 1; }); return Object.keys(m).length; }
+  function group(list, fn) { var m = new Map(); list.forEach(function (x) { var k = fn(x); if (k === null) return; if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return Array.from(m); }
 
-  function table(title, head, rows, bars) {
-    out.appendChild(el('h2', title));
-    if (!rows.length) { out.appendChild(el('p', 'Пока пусто.', 'mut')); return; }
-    var t = el('table'), tr = el('tr'), max = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
-    head.forEach(function (h) { tr.appendChild(el('th', h)); }); t.appendChild(tr);
-    rows.forEach(function (r) {
-      var line = el('tr');
-      r.forEach(function (c, i) {
-        var td = el('td', c);
-        if (i === 0 && bars !== false) { var b = el('div', '', 'bar'); b.style.width = Math.max(2, 100 * r[1] / max) + '%'; td.appendChild(b); }
-        line.appendChild(td);
-      });
-      t.appendChild(line);
-    });
-    out.appendChild(t);
+  var ZONES = { 'Europe/Moscow': 'Россия', 'Europe/Samara': 'Россия', 'Europe/Kaliningrad': 'Россия', 'Europe/Volgograd': 'Россия', 'Asia/Yekaterinburg': 'Россия', 'Asia/Omsk': 'Россия', 'Asia/Novosibirsk': 'Россия', 'Asia/Krasnoyarsk': 'Россия', 'Asia/Irkutsk': 'Россия', 'Asia/Vladivostok': 'Россия', 'Europe/Minsk': 'Беларусь', 'Asia/Almaty': 'Казахстан', 'Asia/Aqtobe': 'Казахстан', 'Asia/Bishkek': 'Киргизия', 'Asia/Tashkent': 'Узбекистан', 'Europe/Kyiv': 'Украина', 'Europe/Kiev': 'Украина', 'Asia/Kolkata': 'Индия', 'Asia/Calcutta': 'Индия', 'Asia/Kathmandu': 'Непал', 'Asia/Katmandu': 'Непал', 'Asia/Tbilisi': 'Грузия', 'Asia/Yerevan': 'Армения', 'Asia/Jerusalem': 'Израиль', 'Asia/Dubai': 'ОАЭ', 'Asia/Bangkok': 'Таиланд', 'Asia/Taipei': 'Тайвань', 'Asia/Shanghai': 'Китай', 'Asia/Singapore': 'Сингапур', 'Europe/London': 'Великобритания', 'Europe/Berlin': 'Германия', 'Europe/Paris': 'Франция', 'Europe/Madrid': 'Испания', 'Europe/Rome': 'Италия', 'Europe/Warsaw': 'Польша', 'Europe/Vilnius': 'Литва', 'Europe/Riga': 'Латвия', 'Europe/Tallinn': 'Эстония', 'Europe/Belgrade': 'Сербия', 'Europe/Istanbul': 'Турция', 'America/New_York': 'США', 'America/Chicago': 'США', 'America/Los_Angeles': 'США', 'America/Denver': 'США', 'America/Toronto': 'Канада' };
+  function country(z) { return ZONES[z] || (z ? z.split('/').pop().replace(/_/g, ' ') : 'не определено'); }
+  function source(s) {
+    if (/instagram|^ig$/i.test(s)) return 'Instagram';
+    if (/facebook|^fb/i.test(s)) return 'Facebook';
+    if (/t\.me|telegram/i.test(s)) return 'Telegram';
+    if (/google/i.test(s)) return 'Google';
+    if (/yandex|ya\.ru/i.test(s)) return 'Яндекс';
+    if (/youtube/i.test(s)) return 'YouTube';
+    return s || 'прямой заход';
   }
+  function program(n) { var m = /^Записаться: (.*) · /.exec(n); return m ? m[1] : null; }
+  function channel(n) { var i = n.lastIndexOf(' · '); return i < 0 ? n : n.slice(i + 3); }
+  function isClick(e) { return e.t === 'click' && e.g !== 'sec' && e.g !== 'leave'; }
+
+  function build() {
+    sessions = [];
+    events = events.filter(function (e) { return !/^claude-test/.test(e.s); });
+    group(events, function (e) { return e.v; }).forEach(function (g) {
+      var cur = null, n = 0;
+      g[1].sort(function (a, b) { return a.ts - b.ts; }).forEach(function (e) {
+        if (!cur || e.ts - cur.end > 1800) { cur = { v: g[0], start: e.ts, end: e.ts, ev: [], n: n++ }; sessions.push(cur); }
+        cur.ev.push(e); cur.end = e.ts;
+      });
+    });
+    sessions.forEach(function (s) {
+      var first = s.ev[0], views = s.ev.filter(function (e) { return e.t === 'view'; });
+      var src = views.filter(function (e) { return e.s !== 'внутри сайта'; })[0] || first;
+      var zone = ((views.filter(function (e) { return e.n; })[0] || {}).n || '').split('|')[0];
+      s.source = source(src.s === 'внутри сайта' ? '' : src.s); s.country = country(zone);
+      s.device = first.d === 'm' ? 'Телефон' : 'Компьютер';
+      s.lang = first.l === 'ru' ? 'Русский' : 'Английский';
+      s.clicks = s.ev.filter(isClick);
+      s.wrote = s.clicks.some(function (e) { return e.g === 'contact'; });
+      var secs = s.ev.filter(function (e) { return e.g === 'sec'; }).map(function (e) { return e.n; });
+      var t = 0; s.ev.forEach(function (e) { if (e.g === 'leave') t += Number(e.n) || 0; });
+      s.time = t || (s.end - s.start);
+      s.step = 0;
+      if (s.time >= 15 || s.clicks.length) s.step = 1;
+      if (secs.some(function (x) { return /Программы|Первый шаг|Ретриты|Расписание|Сезон в Гоа|День рождения/.test(x); }) || s.clicks.some(function (e) { return program(e.n); })) s.step = 2;
+      if (secs.some(function (x) { return /^Записаться/.test(x); })) s.step = 3;
+      if (s.wrote) s.step = 4;
+    });
+    sessions.sort(function (a, b) { return b.start - a.start; });
+  }
+
+  function box(title, note, cls) { var b = el('section', null, 'box' + (cls ? ' ' + cls : '')); return add(b, el('h2', title), note && el('div', note, 'small')); }
+  function table(head, rows) {
+    if (!rows.length) return el('p', 'Пока пусто.', 'mut');
+    var wrap = el('div', null, 'scroll'), t = el('table'), tr = el('tr');
+    head.forEach(function (h) { add(tr, el('th', h)); }); add(t, tr);
+    rows.forEach(function (r) { var line = el('tr'); r.forEach(function (c) { add(line, el('td', c)); }); add(t, line); });
+    return add(wrap, t);
+  }
+  /* строка «название — сколько людей» с полоской: доля от всех, кто был на странице */
+  function row(label, people, total, right) {
+    var r = el('div', null, 'row' + (people ? '' : ' zero')), top = el('div', null, 't'), tr = el('div', null, 'track'), f = el('div', null, 'fill');
+    add(top, el('span', label), el('span', right !== undefined ? right : people ? who(people) : '0'));
+    f.style.width = (total ? Math.max(people ? 2 : 0, Math.min(100, 100 * people / total)) : 0) + '%';
+    return add(r, top, add(tr, f));
+  }
+  function part(boxEl, title, items, total) {
+    add(boxEl, el('h3', title));
+    if (!items.length) add(boxEl, el('div', 'пока никто', 'small'));
+    items.forEach(function (i) {
+      var p = uniq(i[1]);
+      add(boxEl, row(i[0], p, total, i[1].length > p ? who(p) + ' · ' + plural(i[1].length, 'раз', 'раза', 'раз') : undefined));
+    });
+  }
+  function named(list, names) { return names.map(function (n) { return [n, list.filter(function (e) { return channel(e.n) === n; })]; }); }
+
+  var CONTACTS = ['WhatsApp (русский номер)', 'WhatsApp (английский номер)', 'Позвонить', 'Telegram Анушке', 'Telegram по орг. вопросам'];
+  var BLOCKS = {
+    'Главная': [['master', 'О Мастере'], ['satsang', 'Что такое сатсанг'], ['events', 'Программы в Ришикеше'], ['first-step', 'Первый шаг к Самадхи'], ['rooms', 'Комнаты'], ['address', 'Как нас найти'], ['goa', 'Сезон в Гоа'], ['online', 'Онлайн-медитация'], ['contact', 'Записаться (конец страницы)']],
+    'Гоа': [['master', 'О Мастере'], ['retreats', 'Ретриты в Гоа'], ['satsang', 'Что такое сатсанг'], ['place', 'Место в Гоа'], ['schedule', 'Расписание в Гоа'], ['birthday', 'День рождения Мастера'], ['online', 'Онлайн-медитация'], ['contact', 'Записаться (конец страницы)']]
+  };
+
+  function pageBox(page, title, ev) {
+    var here = ev.filter(function (e) { return e.p === page; });
+    var views = here.filter(function (e) { return e.t === 'view'; }), clicks = here.filter(isClick);
+    var total = uniq(here), b = box(title, null, 'page'), nums = el('div', null, 'nums');
+    var wrote = uniq(clicks.filter(function (e) { return e.g === 'contact'; }));
+    [[total, 'человек на странице'], [views.length, 'раз открыли'], [wrote, 'написали или позвонили']].forEach(function (n) {
+      add(nums, add(el('div'), el('b', String(n[0])), el('span', n[1])));
+    });
+    add(b, nums);
+
+    var names = PROGRAMS[page].slice();
+    clicks.forEach(function (e) { var p = program(e.n); if (p && names.indexOf(p) < 0) names.push(p); });
+    part(b, 'Нажали «Записаться»', names.map(function (n) {
+      return [n === 'общая' ? 'Общая кнопка внизу страницы' : cap(n), clicks.filter(function (e) { return program(e.n) === n; })];
+    }), total);
+    part(b, 'Нажали связаться: куда написали', named(clicks.filter(function (e) { return e.g === 'contact'; }), CONTACTS), total);
+
+    function by(name) { return clicks.filter(function (e) { return e.n === name; }); }
+    part(b, 'Перешли в Telegram', [['Канал Мастера', by('Telegram-канал')], ['Чат поездки в Индию', by('Чат поездки в Индию')], ['Бот онлайн-медитаций', by('Бот онлайн-медитаций')]], total);
+
+    var sec = here.filter(function (e) { return e.g === 'sec'; });
+    var onlineBtn = clicks.filter(function (e) { return /^Кнопка «Онлайн-медитация/.test(e.n); });
+    part(b, 'Онлайн-медитация', [['Долистали до этого блока', sec.filter(function (e) { return e.n === 'Онлайн-медитация'; })], ['Нажали «Онлайн-медитация» наверху', onlineBtn], ['Открыли Telegram-бота', by('Бот онлайн-медитаций')]].filter(function (i) { return page === 'Главная' || i[0].indexOf('наверху') < 0; }), total);
+
+    var used = /^Записаться: |^Telegram-канал$|^Чат поездки|^Бот онлайн|^Кнопка «Онлайн-медитация/;
+    var rest = group(clicks.filter(function (e) { return !used.test(e.n) && e.g !== 'contact'; }), function (e) { return e.n; });
+    rest.sort(function (p, q) { return uniq(q[1]) - uniq(p[1]); });
+    part(b, 'Переходы, соцсети и другие кнопки', rest, total);
+
+    add(b, el('h3', 'До какого места долистали'));
+    BLOCKS[page].forEach(function (x) {
+      var p = uniq(sec.filter(function (e) { return e.n === x[1]; }));
+      add(b, row(x[1], p, total, p ? who(p) + ' · ' + pct(p, total) : '0'));
+    });
+    return b;
+  }
+
+  function chart(points) {
+    var max = Math.max.apply(null, points.map(function (p) { return p[1]; }).concat(1)), c = el('div', null, 'chart'), peak = false;
+    points.forEach(function (p) {
+      var col = el('div', null, 'col'), i = el('i'); col.tabIndex = 0; i.style.height = (100 * p[1] / max) + '%';
+      if (!peak && p[1] === max) { var m = el('em', String(max)); m.style.bottom = '100%'; add(col, m); peak = true; }
+      function show() { var r = col.getBoundingClientRect(); tip.textContent = p[0] + ': ' + who(p[1]); tip.style.display = 'block'; tip.style.left = Math.max(4, Math.min(r.left, innerWidth - 160)) + 'px'; tip.style.top = Math.max(4, r.top - 34) + 'px'; }
+      function hide() { tip.style.display = 'none'; }
+      col.addEventListener('mouseenter', show); col.addEventListener('focus', show); col.addEventListener('mouseleave', hide); col.addEventListener('blur', hide);
+      add(c, add(col, i));
+    });
+    var ax = el('div', null, 'axis'); add(ax, el('span', points[0][0]), el('span', points.length > 1 ? points[points.length - 1][0] : ''));
+    return add(el('div'), c, ax);
+  }
+  function inRange(a, b) { return sessions.filter(function (s) { var d = day(s.start); return d >= a && d <= b; }); }
+  var STEPS = ['Зашли на сайт', 'Задержались (больше 15 секунд)', 'Дошли до программ и дат', 'Долистали до конца, где запись', 'Нажали написать или позвонить'];
 
   function render() {
-    var now = Date.now() / 1000, list = events.filter(function (e) {
-      return !days || (days === 1 ? day(e.ts) === day(now) : e.ts > now - days * 86400);
-    });
-    var views = list.filter(function (e) { return e.t === 'view'; }), clicks = list.filter(function (e) { return e.t === 'click'; });
-    var contact = clicks.filter(function (e) { return e.g === 'contact'; }), left = clicks.filter(function (e) { return e.g === 'out' || e.g === 'contact'; });
-    var visitors = people(views);
-    out.textContent = '';
-    var cards = el('div', undefined, 'cards');
-    [[visitors, 'человек зашло'], [views.length, 'просмотров страниц'], [clicks.length, 'нажатий на кнопки'],
-     [people(left), 'человек перешли по ссылкам с сайта'],
-     [people(contact), 'человек нажали написать или позвонить' + (visitors ? ' (' + Math.round(100 * people(contact) / visitors) + '%)' : '')]
-    ].forEach(function (c) { var d = el('div', undefined, 'card'); d.appendChild(el('b', String(c[0]))); d.appendChild(el('span', c[1])); cards.appendChild(d); });
-    out.appendChild(cards);
+    var a = $('from').value, b = $('to').value;
+    if (a > b) { var x = a; a = b; b = x; }
+    var list = inRange(a, b), people = uniq(list);
+    out.textContent = ''; tip.style.display = 'none';
+    var ev = []; list.forEach(function (s) { ev = ev.concat(s.ev); });
+    var wrote = uniq(list.filter(function (s) { return s.wrote; }));
+    var times = list.map(function (s) { return s.time; }).sort(function (p, q) { return p - q; }), median = times.length ? times[Math.floor(times.length / 2)] : 0;
+    if (!list.length) add(out, add(box('За эти даты пока никто не заходил'), el('p', 'Счётчик работает с 12 декабря 2026. Ваши заходы с устройств, где открыта админка, не считаются.', 'mut')));
 
-    function count(listing, fn) {
-      return group(listing, fn).map(function (g) { return [g[0], g[1].length, people(g[1])]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var tiles = el('div', null, 'tiles');
+    [[people, 'человек зашло на сайт'], [wrote, 'нажали написать или позвонить'], [pct(wrote, people), 'из зашедших захотели связаться'], [dur(median), 'обычное время на сайте']].forEach(function (c) {
+      add(tiles, add(el('div', null, 'box'), el('b', String(c[0])), el('span', c[1])));
+    });
+    add(out, tiles);
+
+    var funnel = STEPS.map(function (_, i) { return uniq(list.filter(function (s) { return s.step >= i; })); });
+    var sources = group(list, function (s) { return s.source; }).map(function (g) { return [g[0], uniq(g[1]), uniq(g[1].filter(function (s) { return s.wrote; }))]; }).sort(function (p, q) { return q[1] - p[1]; });
+    var programs = group(ev.filter(isClick), function (e) { var p = program(e.n); return p === 'общая' ? null : p; }).map(function (g) { return [g[0], uniq(g[1])]; }).sort(function (p, q) { return q[1] - p[1]; });
+
+    if (list.length) {
+      var main = box('Что это значит', null, 'main-box'), ul = el('ul');
+      add(ul, el('li', 'Страницу Ришикеша посмотрели ' + who(uniq(ev.filter(function (e) { return e.p === 'Главная'; }))) + ', страницу Гоа — ' + who(uniq(ev.filter(function (e) { return e.p === 'Гоа'; }))) + '.'));
+      add(ul, el('li', programs.length ? 'Чаще всего нажимают «Записаться» на: ' + programs[0][0] + ' (' + who(programs[0][1]) + ').' : 'Кнопку «Записаться» на конкретную программу пока не нажимали.'));
+      add(ul, el('li', 'Больше всего людей приходит отсюда: ' + sources[0][0] + ' (' + who(sources[0][1]) + ').'));
+      var drop = 1; for (var i = 2; i < 5; i++) if (funnel[i - 1] - funnel[i] > funnel[drop - 1] - funnel[drop]) drop = i;
+      if (funnel[drop - 1] > funnel[drop]) add(ul, el('li', 'Больше всего людей теряется перед шагом «' + STEPS[drop] + '»: ' + who(funnel[drop - 1] - funnel[drop]) + '. Это место сайта стоит усилить первым.'));
+      add(main, ul, people < 20 ? el('div', 'Людей пока мало, поэтому выводы предварительные.', 'small') : null);
+      add(out, main);
     }
-    table('Кнопки и ссылки', ['Что нажали', 'Нажатий', 'Людей'], count(clicks, function (e) { return e.n; }));
-    table('По дням', ['День', 'Людей', 'Нажатий'], group(list, function (e) { return day(e.ts); }).map(function (g) {
-      return [g[0], people(g[1].filter(function (e) { return e.t === 'view'; })), g[1].filter(function (e) { return e.t === 'click'; }).length];
-    }).reverse());
-    table('Страницы', ['Страница', 'Просмотров', 'Людей'], count(views, function (e) { return e.p; }));
-    table('Откуда пришли', ['Источник', 'Заходов', 'Людей'], count(views.filter(function (e) { return e.s !== 'внутри сайта'; }), function (e) { return e.s; }));
-    table('Устройства', ['Устройство', 'Просмотров', 'Людей'], count(views, function (e) { return e.d === 'm' ? 'Телефон' : 'Компьютер'; }));
-    table('Язык сайта', ['Язык', 'Просмотров', 'Людей'], count(views, function (e) { return e.l === 'ru' ? 'Русский' : 'Английский'; }));
+
+    add(out, add(el('div', null, 'two'), pageBox('Главная', 'Ришикеш (главная страница)', ev), pageBox('Гоа', 'Гоа', ev)));
+    if (!list.length) return;
+
+    var two = el('div', null, 'two');
+    var f = box('Путь до заявки', 'сколько людей дошли до каждого шага');
+    STEPS.forEach(function (n, i) { add(f, row(n, funnel[i], funnel[0], funnel[i] + ' · ' + pct(funnel[i], funnel[0]))); });
+    add(out, add(two, f, add(box('Откуда пришли', 'и кто из них написал'), table(['Источник', 'Людей', 'Написали', '%'], sources.map(function (s) { return [s[0], s[1], s[2], pct(s[2], s[1])]; })))));
+
+    var oneDay = a === b, keys = [], points = [], wpoints = [];
+    if (oneDay) for (var h = 0; h < 24; h++) keys.push(h);
+    else {
+      var first = day(sessions[sessions.length - 1].start), d = new Date((a > first ? a : first) + 'T12:00');
+      for (var k = 0; k < 370 && iso(d) <= b && iso(d) <= iso(new Date()); k++) { keys.push(iso(d)); d.setDate(d.getDate() + 1); }
+    }
+    keys.forEach(function (k) {
+      var here = list.filter(function (s) { return oneDay ? new Date(s.start * 1000).getHours() === k : day(s.start) === k; });
+      var label = oneDay ? k + ':00' : human(k);
+      points.push([label, uniq(here)]); wpoints.push([label, uniq(here.filter(function (s) { return s.wrote; }))]);
+    });
+    if (points.length) add(out, add(el('div', null, 'two'), add(box(oneDay ? 'Люди по часам' : 'Люди по дням'), chart(points)), add(box(oneDay ? 'Написали, по часам' : 'Написали, по дням'), chart(wpoints))));
+
+    var geo = box('Что за люди', 'страна определяется по часовому поясу'), cols = el('div', null, 'two');
+    [['Страна', 'country'], ['Устройство', 'device'], ['Язык сайта', 'lang']].forEach(function (c) {
+      add(cols, table([c[0], 'Людей', '%'], group(list, function (s) { return s[c[1]]; }).map(function (g) { var n = uniq(g[1]); return [g[0], n, pct(n, people)]; }).sort(function (p, q) { return q[1] - p[1]; })));
+    });
+    add(out, add(geo, cols));
+    add(out, peopleBox(list));
   }
 
-  PERIODS.forEach(function (p) {
-    var b = el('button', p[1]); b.type = 'button'; b.setAttribute('aria-pressed', p[0] === days);
-    b.addEventListener('click', function () {
-      days = p[0];
-      [].forEach.call(document.querySelectorAll('.tabs button'), function (x) { x.setAttribute('aria-pressed', x === b); });
-      render();
+  function peopleBox(list) {
+    var b = box('Кто что делал', 'Имён сайт не знает: имя вы увидите, когда человек напишет. Нажмите на строку, чтобы увидеть весь путь.');
+    var filt = el('button', 'Только те, кто нажал связаться'); filt.type = 'button'; filt.setAttribute('aria-pressed', onlyWrote);
+    filt.style.margin = '10px 0'; filt.addEventListener('click', function () { onlyWrote = !onlyWrote; var y = scrollY; render(); scrollTo(0, y); }); add(b, filt);
+    var rows = list.filter(function (s) { return !onlyWrote || s.wrote; });
+    rows.slice(0, shown).forEach(function (s) {
+      var d = el('details'), sm = el('summary');
+      add(sm, el('b', human(day(s.start)) + ' ' + clock(s.start)), el('span', s.country), el('span', s.device), el('span', 'из: ' + s.source), el('span', dur(s.time), 'mut'),
+        el('span', s.n ? (s.n + 1) + '-й визит' : 'первый визит', 'mut'), s.wrote ? el('span', 'нажал(а) связаться', 'badge') : null);
+      var ol = el('ol');
+      s.ev.forEach(function (e) {
+        if (e.g === 'leave') return;
+        var page = e.p === 'Гоа' ? 'Гоа' : 'Ришикеш';
+        var text = e.t === 'view' ? 'Открыта страница «' + page + '»' : e.g === 'sec' ? 'Долистано до: ' + e.n : 'Нажато: ' + e.n;
+        add(ol, add(el('li'), el('time', clock(e.ts)), el('span', text, isClick(e) ? 'c' : '')));
+      });
+      add(b, add(d, sm, ol));
     });
-    document.getElementById('tabs').appendChild(b);
-  });
+    if (!rows.length) add(b, el('p', 'Таких визитов пока нет.', 'mut'));
+    if (rows.length > shown) { var more = el('button', 'Показать ещё'); more.type = 'button'; more.addEventListener('click', function () { shown += 30; var y = scrollY; render(); scrollTo(0, y); }); add(b, more); }
+    return b;
+  }
 
-  if (!key) { msg.textContent = NEED; return; }
-  fetch(API, { method: 'POST', body: key }).then(function (r) {
-    if (r.status === 403) throw new Error(NEED);
-    if (!r.ok) throw new Error('Сервер не отвечает, обновите страницу позже.');
-    return r.json();
-  }).then(function (data) {
-    events = data;
-    try { localStorage.setItem('no-stat', '1'); } catch (e) {}
-    msg.textContent = 'Время московское. Ваши заходы с этого устройства не считаются.';
-    render();
-  }).catch(function (e) { msg.textContent = e instanceof TypeError ? 'Сервер не отвечает, обновите страницу позже.' : e.message; });
+  function mark(q) { [].forEach.call(document.querySelectorAll('[data-q]'), function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-q') === q); }); }
+  function preset(q) {
+    var a = new Date(), b = new Date();
+    if (q === 'all') a = sessions.length ? new Date(sessions[sessions.length - 1].start * 1000) : new Date();
+    else { a.setDate(a.getDate() - Number(q)); b = a; }
+    $('from').value = iso(a); $('to').value = iso(b); mark(q); render();
+  }
+  [].forEach.call(document.querySelectorAll('[data-q]'), function (x) { x.addEventListener('click', function () { preset(x.getAttribute('data-q')); }); });
+  ['from', 'to'].forEach(function (id) { $(id).addEventListener('change', function () { if ($('from').value && $('to').value) { mark(''); render(); } }); });
+  /* по умолчанию с начала счётчика по сегодня */
+  $('from').value = '2026-12-12'; $('to').value = iso(new Date());
+
+  function programs(url, page) {
+    return fetch(url).then(function (r) { return r.text(); }).then(function (html) {
+      var names = [];
+      new DOMParser().parseFromString(html, 'text/html').querySelectorAll('[data-book]').forEach(function (x) {
+        var n = x.getAttribute('data-ru') || 'общая'; if (names.indexOf(n) < 0) names.push(n);
+      });
+      PROGRAMS[page] = names;
+    }).catch(function () {});
+  }
+  function load() {
+    if (!key) { msg.textContent = NEED; return; }
+    Promise.all([programs('/', 'Главная'), programs('/goa/', 'Гоа')]).then(function () {
+      return fetch(API, { method: 'POST', body: key });
+    }).then(function (r) {
+      if (r.status === 403) throw new Error(NEED);
+      if (!r.ok) throw new Error('Сервер не отвечает, нажмите «Обновить».');
+      return r.json();
+    }).then(function (data) {
+      events = data; build();
+      msg.textContent = 'Обновлено в ' + clock(Date.now() / 1000) + '. Свои заходы с этого устройства не считаются.';
+      render();
+    }).catch(function (e) { msg.textContent = e instanceof TypeError ? 'Сервер не отвечает, нажмите «Обновить».' : e.message; });
+  }
+  $('reload').addEventListener('click', load);
+  load();
 })();
 </script>
 </body>
