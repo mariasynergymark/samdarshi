@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Статистика сайта</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--bg:#faf6f1;--card:#fff;--ink:#2b2622;--mut:#7a7068;--line:#eadfd3;--acc:#c5643c}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1917;--card:#27221f;--ink:#f3ede6;--mut:#a89d93;--line:#3a332e;--acc:#e58a62}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Jost,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:28px;margin:0 0 14px}h2{font-size:18px;margin:26px 0 8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{font:inherit;min-height:40px;padding:6px 16px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.card b{display:block;font-size:34px;line-height:1.1}.card span{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+td,th{padding:8px 12px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th{color:var(--mut);font-weight:400;font-size:13px;border-top:0}td:first-child,th:first-child{text-align:left}
+.bar{height:6px;border-radius:4px;background:var(--acc);margin-top:4px}
+.mut{color:var(--mut)}#msg{margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Статистика samdarshi.space</h1>
+<div class="tabs" id="tabs"></div>
+<p class="mut" id="msg">Загружаю…</p>
+<div id="out"></div>
+</main>
+<script>
+(function () {
+  var API = 'https://samdarshi-mariasynergymark.waw0.amvera.tech/stats';
+  var key = location.hash.slice(1);
+  try {
+    if (key) { localStorage.setItem('adm', key); history.replaceState(null, '', location.pathname); }
+    else key = localStorage.getItem('adm') || '';
+  } catch (e) {}
+  var msg = document.getElementById('msg'), out = document.getElementById('out'), events = [], days = 7;
+  var PERIODS = [[1, 'Сегодня'], [7, '7 дней'], [30, '30 дней'], [0, 'Всё время']];
+  var NEED = 'Откройте эту страницу по ссылке из бота: напишите @MasterSamdarshibot команду /stats.';
+
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
+  function day(ts) { return new Date(ts * 1000).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Moscow' }); }
+  function people(list) { var s = {}; list.forEach(function (e) { s[e.v] = 1; }); return Object.keys(s).length; }
+  function group(list, fn) { var m = new Map(); list.forEach(function (e) { var k = fn(e); if (!m.has(k)) m.set(k, []); m.get(k).push(e); }); return Array.from(m); }
+
+  function table(title, head, rows, bars) {
+    out.appendChild(el('h2', title));
+    if (!rows.length) { out.appendChild(el('p', 'Пока пусто.', 'mut')); return; }
+    var t = el('table'), tr = el('tr'), max = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
+    head.forEach(function (h) { tr.appendChild(el('th', h)); }); t.appendChild(tr);
+    rows.forEach(function (r) {
+      var line = el('tr');
+      r.forEach(function (c, i) {
+        var td = el('td', c);
+        if (i === 0 && bars !== false) { var b = el('div', '', 'bar'); b.style.width = Math.max(2, 100 * r[1] / max) + '%'; td.appendChild(b); }
+        line.appendChild(td);
+      });
+      t.appendChild(line);
+    });
+    out.appendChild(t);
+  }
+
+  function render() {
+    var now = Date.now() / 1000, list = events.filter(function (e) {
+      return !days || (days === 1 ? day(e.ts) === day(now) : e.ts > now - days * 86400);
+    });
+    var views = list.filter(function (e) { return e.t === 'view'; }), clicks = list.filter(function (e) { return e.t === 'click'; });
+    var contact = clicks.filter(function (e) { return e.g === 'contact'; }), left = clicks.filter(function (e) { return e.g === 'out' || e.g === 'contact'; });
+    var visitors = people(views);
+    out.textContent = '';
+    var cards = el('div', undefined, 'cards');
+    [[visitors, 'человек зашло'], [views.length, 'просмотров страниц'], [clicks.length, 'нажатий на кнопки'],
+     [people(left), 'человек перешли по ссылкам с сайта'],
+     [people(contact), 'человек нажали написать или позвонить' + (visitors ? ' (' + Math.round(100 * people(contact) / visitors) + '%)' : '')]
+    ].forEach(function (c) { var d = el('div', undefined, 'card'); d.appendChild(el('b', String(c[0]))); d.appendChild(el('span', c[1])); cards.appendChild(d); });
+    out.appendChild(cards);
+
+    function count(listing, fn) {
+      return group(listing, fn).map(function (g) { return [g[0], g[1].length, people(g[1])]; }).sort(function (a, b) { return b[1] - a[1]; });
+    }
+    table('Кнопки и ссылки', ['Что нажали', 'Нажатий', 'Людей'], count(clicks, function (e) { return e.n; }));
+    table('По дням', ['День', 'Людей', 'Нажатий'], group(list, function (e) { return day(e.ts); }).map(function (g) {
+      return [g[0], people(g[1].filter(function (e) { return e.t === 'view'; })), g[1].filter(function (e) { return e.t === 'click'; }).length];
+    }).reverse());
+    table('Страницы', ['Страница', 'Просмотров', 'Людей'], count(views, function (e) { return e.p; }));
+    table('Откуда пришли', ['Источник', 'Заходов', 'Людей'], count(views.filter(function (e) { return e.s !== 'внутри сайта'; }), function (e) { return e.s; }));
+    table('Устройства', ['Устройство', 'Просмотров', 'Людей'], count(views, function (e) { return e.d === 'm' ? 'Телефон' : 'Компьютер'; }));
+    table('Язык сайта', ['Язык', 'Просмотров', 'Людей'], count(views, function (e) { return e.l === 'ru' ? 'Русский' : 'Английский'; }));
+  }
+
+  PERIODS.forEach(function (p) {
+    var b = el('button', p[1]); b.type = 'button'; b.setAttribute('aria-pressed', p[0] === days);
+    b.addEventListener('click', function () {
+      days = p[0];
+      [].forEach.call(document.querySelectorAll('.tabs button'), function (x) { x.setAttribute('aria-pressed', x === b); });
+      render();
+    });
+    document.getElementById('tabs').appendChild(b);
+  });
+
+  if (!key) { msg.textContent = NEED; return; }
+  fetch(API, { method: 'POST', body: key }).then(function (r) {
+    if (r.status === 403) throw new Error(NEED);
+    if (!r.ok) throw new Error('Сервер не отвечает, обновите страницу позже.');
+    return r.json();
+  }).then(function (data) {
+    events = data;
+    try { localStorage.setItem('no-stat', '1'); } catch (e) {}
+    msg.textContent = 'Время московское. Ваши заходы с этого устройства не считаются.';
+    render();
+  }).catch(function (e) { msg.textContent = e instanceof TypeError ? 'Сервер не отвечает, обновите страницу позже.' : e.message; });
+})();
+</script>
+</body>
+</html>
