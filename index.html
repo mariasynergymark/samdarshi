@@ -34,7 +34,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(246,243,239,.92);backdro
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
 .brand{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;text-decoration:none;white-space:nowrap}
 .lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
-.lang button{font:600 12px Jost,sans-serif;letter-spacing:.1em;border:0;background:transparent;color:var(--ink);padding:6px 13px;cursor:pointer}
+.lang button{font:600 14px Jost,sans-serif;letter-spacing:.1em;border:0;background:transparent;color:var(--ink);padding:9px 16px;min-height:40px;min-width:50px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
 :focus-visible{outline:3px solid var(--peach-d);outline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:600 15.5px Jost,sans-serif;text-decoration:none;border-radius:999px;padding:13px 24px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -146,21 +146,59 @@ footer{padding:22px 0 34px;text-align:center;color:var(--mute);font-size:13.5px}
 }
 @media (max-width:480px){body{font-size:16.5px}.wrap{padding:0 16px}.hero .row .btn{flex:1}.contact{padding:26px 16px}.contact .row .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.hl{margin-left:auto;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--peach-d);white-space:nowrap}
-@media (max-width:400px){header .wrap{gap:8px}.brand{font-size:18px}.hl{font-size:13px}.lang button{padding:6px 10px}}
+@media (max-width:400px){header .wrap{gap:8px}.brand{font-size:18px}.lang button{padding:9px 12px;min-width:46px}}
 .lead b,.hint b{color:var(--ink);font-weight:600}
 .q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(24px,3vw,30px);line-height:1.2;color:var(--ink);border-left:3px solid var(--peach);padding:2px 0 2px 18px;margin:14px 0 18px}
-.split{display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden}.split.rev{grid-template-columns:1.1fr .9fr}.split.rev>img{order:2}
-.split>img{width:100%;height:100%;object-fit:cover;min-height:360px}.split .in{padding:30px 30px 28px}
-@media (max-width:760px){.split,.split.rev{grid-template-columns:minmax(0,1fr)}.split.rev>img{order:0}.split>img{min-height:0;aspect-ratio:4/3}.split .in{padding:22px 20px}}
 .chat{display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;background:var(--peach);color:#fff;border-radius:20px;padding:16px 20px;margin:0 auto 22px;max-width:560px;box-shadow:0 10px 24px rgba(203,124,102,.3);transition:transform .15s}.chat:hover{transform:translateY(-2px)}.chat svg{flex:none}.chat b{display:block;font-size:17px}.chat small{display:block;font-size:14px;opacity:.9}.chat .go{margin-left:auto;font-weight:600;white-space:nowrap;background:#fff;color:var(--peach-d);border-radius:999px;padding:8px 14px}
 @media (max-width:480px){.chat{flex-wrap:wrap;gap:10px}.chat svg{display:none}.chat .go{margin-left:0}}
+/* программы */
+.rts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.rt{padding:22px 22px 20px;display:flex;flex-direction:column;align-items:flex-start}
+.rt .badge{margin-bottom:10px}.rt h3{font-size:27px;font-weight:600;margin-bottom:8px}
+.rt p{color:var(--mute);font-size:15.5px;margin-bottom:16px;flex:1}
+.rt.hot{border:2px solid var(--peach);background:linear-gradient(160deg,#fff 0,#FBEDE8 100%)}.rt .btn{width:100%}
+@media (max-width:860px){.rts{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){
+ .rts{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+ .rt{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 14px 14px;border-radius:18px;column-gap:8px}
+ .rt .badge{order:1;margin:0;padding:5px 10px;font-size:11.5px;letter-spacing:.12em}
+ .rt .btn{order:2;width:auto;padding:7px 15px;font-size:14px;box-shadow:none}
+ .rt h3{order:3;flex-basis:100%;font-size:22px;margin:8px 0 2px}
+ .rt p{order:4;flex-basis:100%;margin:0;font-size:14.5px;line-height:1.4}
+ .rt.hot .btn{order:5;width:100%;margin-top:12px;padding:10px 15px}
+}
+@media (max-width:480px){.hero .row .btn{padding-left:10px;padding-right:10px}}
+/* блок записи */
+.contact.card{background:linear-gradient(160deg,#FCE7E0,#F6CFC2);border:2px solid var(--peach);box-shadow:0 18px 40px rgba(203,124,102,.28)}
+.contact .team li{border-color:rgba(31,58,95,.18)}.contact h2 em{color:#A8513D}
+/* ровные отступы и переносы */
+h1,h2,h3,.lead,.chat b,.note,footer .wrap{text-wrap:balance}
+p,li{text-wrap:pretty}
+section{padding:38px 0}
+.hero{padding:30px 0 38px}
+.tight{padding-top:0}
+.goa{margin-top:0}
+.rts,.rooms,.adrc,.meds{margin-top:18px}
+@media (max-width:760px){
+ section{padding:28px 0}
+ .hero{padding:20px 0 28px}
+ .tight{padding-top:0}
+}
+@media (max-width:600px){
+ .rts{margin-top:18px}
+ section:not(.hero) .row .btn,.onl .btn,.rk .btn{width:100%}
+}
+@media (max-width:480px){
+ .soc{flex-wrap:nowrap;gap:5px}.soc a{flex:0 1 44px;width:auto;height:auto;aspect-ratio:1;min-width:0}.soc svg{width:20px;height:20px}
+}
+#first-step{padding-bottom:16px}
+.rt.hot .btn{white-space:nowrap;font-size:14.5px;padding-left:12px;padding-right:12px}
+@media (max-width:400px){.hero .row .btn{font-size:14.5px;padding-left:8px;padding-right:8px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
  <a class="brand" href="#top">Master Samdarshi</a>
- <a class="hl" href="goa/"><span data-l="en">Goa</span><span data-l="ru">Гоа</span> →</a>
  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="ru" aria-pressed="false">RU</button></div>
 </div></header>
 
@@ -179,24 +217,23 @@ footer{padding:22px 0 34px;text-align:center;color:var(--mute);font-size:13.5px}
  <img decoding="async" src="goa/img/n1.jpg" alt="Master Samdarshi" loading="lazy" style="object-position:50% 25%">
  <div class="in">
   <h2><span data-l="en">Master <em>Samdarshi</em></span><span data-l="ru">Мастер <em>Самдарши</em></span></h2>
-  <p class="lead" style="margin-top:6px"><span data-l="en">Swami Prem Samdarshi was born in 1961 in India. Even before meeting his Master, Osho, he practiced Vipassana on his own. In <b>1983</b> he took sannyas from Osho, and after 7 years of intense sadhana, on <b>April 2, 1990</b>, he attained enlightenment.</span><span data-l="ru">Свами Прем Самдарши родился в 1961 году в Индии. Ещё до встречи со своим Мастером, Ошо, сам практиковал Випассану. В <b>1983</b> году принял саньясу у Ошо, а после 7 лет интенсивной садханы, <b>2 апреля 1990</b> года, пришёл к просветлению.</span></p>
+  <p class="lead" style="margin-top:6px"><span data-l="en">Swami Prem Samdarshi was born in 1961 in India. Even before meeting his Master, Osho, he practiced Vipassana on his own. In <b>1983</b> he took sannyas from Osho, and after 7 years of intense sadhana, on <b>April 2, 1990</b>, he attained enlightenment.</span><span data-l="ru">Свами Прем Самдарши родился в 1961 году в Индии. Ещё до встречи со своим Мастером, Ошо, сам практиковал Випассану. В <b>1983</b> году принял саньясу у Ошо, а после 7 лет интенсивной садханы, <b>2&nbsp;апреля&nbsp;1990</b> года, пришёл к просветлению.</span></p>
   <blockquote class="q"><span data-l="en">“All the knowledge of existence showered on me. All my existential questions were answered. Finally, I came home.”</span><span data-l="ru">«Всё знание существования пролилось на меня. На все мои вопросы пришли ответы. Наконец я пришёл домой».</span></blockquote>
   <p class="hint"><span data-l="en">Today he holds satsang retreats in <b>Rishikesh, Manali and Goa</b> and travels to Europe, Russia, Kazakhstan and Kyrgyzstan: satsangs, meditation and answers to seekers' questions.</span><span data-l="ru">Сегодня Мастер проводит сатсанг-ретриты в <b>Ришикеше, Манали и Гоа</b> и ездит в Европу, Россию, Казахстан и Кыргызстан: сатсанги, медитации и ответы на вопросы ищущих.</span></p>
  </div>
 </div></div></section>
 
-<section id="satsang"><div class="wrap"><div class="split card rev">
- <img decoding="async" src="goa/img/n4.jpg" alt="" loading="lazy">
- <div class="in">
-  <h2><span data-l="en">What is <em>satsang</em></span><span data-l="ru">Что такое <em>сатсанг</em></span></h2>
-  <p class="lead"><span data-l="en">Satsang is a meeting with the Master. You can ask him any question and simply be in his energy field.</span><span data-l="ru">Сатсанг — это встреча с Мастером. Можно задать ему любой вопрос и просто побыть в его энергетическом поле.</span></p>
-  <blockquote class="q"><span data-l="en">“Meditation is simply the art of slipping out of the continuous chatter of the mind.”</span><span data-l="ru">«Медитация — это искусство выскользнуть из непрерывной болтовни ума».</span></blockquote>
- </div>
-</div></div></section>
-
 <section id="events"><div class="wrap">
  <div class="k"><span data-l="en">Events · Rishikesh</span><span data-l="ru">События · Ришикеш</span></div><h2><span data-l="en">Choose <em>your program</em></span><span data-l="ru">Выбирай <em>программу</em></span></h2>
- <ul class="events card"><li class="hot"><span class="d"><span data-l="en">Dec 21–27</span><span data-l="ru">21–27 дек</span></span><span class="t"><span data-l="en">First Step to Samadhi</span><span data-l="ru">«Первый шаг к Самадхи»</span><a class="more" href="#first-step"><span data-l="en">details</span><span data-l="ru">подробнее</span> ↓</a></span></li><li><span class="d"><span data-l="en">Dec 29–31</span><span data-l="ru">29–31 дек</span></span><span class="t"><span data-l="en">New Year Meditation Retreat</span><span data-l="ru">Новогодний медитационный ретрит</span></span></li><li><span class="d"><span data-l="en">Dec 31</span><span data-l="ru">31 дек</span></span><span class="t"><span data-l="en">Sannyas &amp; New Year celebration</span><span data-l="ru">Празднование Саньясы и Нового года</span></span></li><li><span class="d"><span data-l="en">Jan 1–7</span><span data-l="ru">1–7 янв</span></span><span class="t"><span data-l="en">Second Step to Samadhi</span><span data-l="ru">«Второй шаг к Самадхи»</span></span></li><li><span class="d"><span data-l="en">Jan 1–3</span><span data-l="ru">1–3 янв</span></span><span class="t"><span data-l="en">Om Retreat</span><span data-l="ru">Ом-ретрит</span></span></li><li><span class="d"><span data-l="en">Jan 4–6</span><span data-l="ru">4–6 янв</span></span><span class="t"><span data-l="en">Vipassana Retreat</span><span data-l="ru">Випассана-ретрит</span></span></li></ul>
+ <p class="lead"><span data-l="en">Open satsangs every day, meditation retreats and dynamic yoga at the Ashram.</span><span data-l="ru">Каждый день открытые сатсанги, а ещё медитационные ретриты и динамическая йога в ашраме.</span></p>
+ <div class="rts">
+  <article class="rt card hot"><span class="badge"><span data-l="en">Dec 21–27</span><span data-l="ru">21–27 дек</span></span><h3><span data-l="en">First Step to Samadhi</span><span data-l="ru">Первый шаг к Самадхи</span></h3><p><span data-l="en">7 days to switch off the background noise in your head: movement, breath, silence and the Ganga. Suitable for everyone.</span><span data-l="ru">7 дней, которые остановят фоновый шум в голове: движение, дыхание, тишина и Ганга. Подходит всем.</span></p><a class="btn" href="#first-step"><span data-l="en">About the program</span><span data-l="ru">Подробнее о программе</span> ↓</a></article>
+  <article class="rt card"><span class="badge"><span data-l="en">Dec 29–31</span><span data-l="ru">29–31 дек</span></span><h3><span data-l="en">New Year Meditation Retreat</span><span data-l="ru">Новогодний ретрит</span></h3><p><span data-l="en">Three days of meditation at the Ashram to close the year in silence and awareness.</span><span data-l="ru">Три дня медитаций в ашраме, чтобы проводить год в тишине и осознанности.</span></p><a class="btn" data-book data-en="New Year Meditation Retreat (Dec 29–31)" data-ru="новогодний медитационный ретрит (29–31 дек)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
+  <article class="rt card"><span class="badge"><span data-l="en">Dec 31</span><span data-l="ru">31 дек</span></span><h3><span data-l="en">Sannyas &amp; New Year</span><span data-l="ru">Саньяса и Новый год</span></h3><p><span data-l="en">The evening of December 31: we celebrate sannyas and welcome the New Year together with the sangha.</span><span data-l="ru">Вечер 31 декабря: празднуем саньясу и встречаем Новый год вместе с сангхой.</span></p><a class="btn" data-book data-en="Sannyas and New Year celebration (Dec 31)" data-ru="празднование Саньясы и Нового года (31 дек)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
+  <article class="rt card"><span class="badge"><span data-l="en">Jan 1–7</span><span data-l="ru">1–7 янв</span></span><h3><span data-l="en">Second Step to Samadhi</span><span data-l="ru">Второй шаг к Самадхи</span></h3><p><span data-l="en">The path continues: 7 days of practice for those who have already completed the First Step.</span><span data-l="ru">Продолжение пути: 7 дней практики для тех, кто уже прошёл «Первый шаг».</span></p><a class="btn" data-book data-en="Second Step to Samadhi (Jan 1–7)" data-ru="«Второй шаг к Самадхи» (1–7 янв)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
+  <article class="rt card"><span class="badge"><span data-l="en">Jan 1–3</span><span data-l="ru">1–3 янв</span></span><h3><span data-l="en">Om Retreat</span><span data-l="ru">Ом-ретрит</span></h3><p><span data-l="en">Chanting Om together — a vibration that quiets the mind and gathers your energy inside.</span><span data-l="ru">Звучание мантры Ом вместе — вибрация, которая успокаивает ум и собирает энергию внутри.</span></p><a class="btn" data-book data-en="Om Retreat, Rishikesh (Jan 1–3)" data-ru="Ом-ретрит, Ришикеш (1–3 янв)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
+  <article class="rt card"><span class="badge"><span data-l="en">Jan 4–6</span><span data-l="ru">4–6 янв</span></span><h3><span data-l="en">Vipassana</span><span data-l="ru">Випассана</span></h3><p><span data-l="en">Watching the breath in silence. Learning to be a witness — of the body, thoughts and feelings.</span><span data-l="ru">Наблюдение за дыханием в тишине. Учимся быть свидетелем — тела, мыслей и чувств.</span></p><a class="btn" data-book data-en="Vipassana Retreat, Rishikesh (Jan 4–6)" data-ru="Випассана-ретрит, Ришикеш (4–6 янв)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
+ </div>
 </div></section>
 
 <section id="first-step"><div class="wrap"><div class="first card">
@@ -206,12 +243,12 @@ footer{padding:22px 0 34px;text-align:center;color:var(--mute);font-size:13.5px}
   <h2><span data-l="en">First Step <em>to Samadhi</em></span><span data-l="ru">Первый шаг <em>к Самадхи</em></span></h2>
   <p class="lead"><span data-l="en">7 days to switch off the background noise in your head.</span><span data-l="ru">7 дней, которые остановят фоновый шум в твоей голове.</span></p>
   <ul class="tick"><li><span data-l="en">Release from stress and burnout — through movement and breath</span><span data-l="ru">Очищение от стресса и выгорания — через движение и дыхание</span></li><li><span data-l="en">Mental clarity — the anxious fog lifts</span><span data-l="ru">Ясность ума — уходит тревожный туман</span></li><li><span data-l="en">Deep offline and detox — the Ganga, vegetarian food</span><span data-l="ru">Глубокий офлайн и детокс — Ганга, вегетарианская еда</span></li><li><span data-l="en">A community with meaning — people who seek depth</span><span data-l="ru">Окружение со смыслом — люди, которые ищут глубину</span></li></ul>
-  <p class="hint"><span data-l="en">Suitable for everyone. Register 4–6 weeks before the start.</span><span data-l="ru">Подходит всем. Регистрируйся за 4–6 недель до старта.</span></p>
+  <p class="hint"><span data-l="en">Suitable for everyone. Register 4&#8288;–&#8288;6&nbsp;weeks before the start.</span><span data-l="ru">Подходит всем. Регистрируйся за 4&#8288;–&#8288;6&nbsp;недель до старта.</span></p>
   <div class="row"><a class="btn" data-book data-en="First Step to Samadhi (Dec 21–27)" data-ru="«Первый шаг к Самадхи» (21–27 дек)" href="#contact"><span data-l="en">Book the First Step</span><span data-l="ru">Записаться на первую ступень</span></a></div>
  </div>
 </div></div></section>
 
-<section style="padding-top:6px"><div class="wrap"><div class="gal">
+<section class="tight"><div class="wrap"><div class="gal">
  <img decoding="async" src="img/m03.jpg" alt="" loading="lazy"><img decoding="async" src="img/m04.jpg" alt="" loading="lazy"><img decoding="async" src="img/m05.jpg" alt="" loading="lazy"><img decoding="async" src="img/m06.jpg" alt="" loading="lazy">
 </div></div></section>
 
@@ -219,11 +256,11 @@ footer{padding:22px 0 34px;text-align:center;color:var(--mute);font-size:13.5px}
  <div class="k"><span data-l="en">Ashram · Rishikesh</span><span data-l="ru">Ашрам · Ришикеш</span></div><h2><span data-l="en">Rooms <em>in the ashram</em></span><span data-l="ru">Комнаты <em>в ашраме</em></span></h2>
  <div class="rooms card">
   <div class="rg"><img decoding="async" src="img/m07.jpg" alt="" loading="lazy"><img decoding="async" src="img/m08.jpg" alt="" loading="lazy"><img decoding="async" src="img/m09.jpg" alt="" loading="lazy"><img decoding="async" src="img/m10.jpg" alt="" loading="lazy"></div>
-  <div class="in"><ul class="tick"><li><span data-l="en">Spacious private or twin rooms, hot water</span><span data-l="ru">Просторные приватные или 2-местные комнаты, горячая вода</span></li><li><span data-l="en">Separate rooms in the New Building for the “First Step to Samadhi” group</span><span data-l="ru">Для группы «Первый шаг к Самадхи» — отдельные номера в Новом здании</span></li><li><span data-l="en">Delicious fresh vegetarian food</span><span data-l="ru">Вкусное свежее вегетарианское питание</span></li></ul><p class="hint"><span data-l="en">The best rooms book up fast — register 4–6 weeks before the start.</span><span data-l="ru">Лучшие комнаты бронируются быстро — регистрируйся за 4–6 недель до старта.</span></p></div>
+  <div class="in"><ul class="tick"><li><span data-l="en">Spacious private or twin rooms, hot water</span><span data-l="ru">Просторные приватные или 2&#8209;местные комнаты, горячая вода</span></li><li><span data-l="en">Separate rooms in the New Building for the “First Step to Samadhi” group</span><span data-l="ru">Для группы «Первый шаг к Самадхи» — отдельные номера в Новом здании</span></li><li><span data-l="en">Delicious fresh vegetarian food</span><span data-l="ru">Вкусное свежее вегетарианское питание</span></li></ul><p class="hint"><span data-l="en">The best rooms book up fast — register 4&#8288;–&#8288;6&nbsp;weeks before the start.</span><span data-l="ru">Лучшие комнаты бронируются быстро — регистрируйся за 4&#8288;–&#8288;6&nbsp;недель до старта.</span></p><div class="row"><a class="btn" data-book data-en="a room at the ashram" data-ru="комната в ашраме" data-msg-en="Hello! I would like to book a room at the ashram." data-msg-ru="Здравствуйте! Хочу забронировать комнату в ашраме." href="#contact"><span data-l="en">Book a room</span><span data-l="ru">Забронировать комнату</span></a></div></div>
  </div>
 </div></section>
 
-<section id="address" style="padding-top:6px"><div class="wrap">
+<section id="address"><div class="wrap">
  <div class="k"><span data-l="en">Rishikesh</span><span data-l="ru">Ришикеш</span></div><h2><span data-l="en">Where to <em>find us</em></span><span data-l="ru">Как <em>нас найти</em></span></h2>
  <div class="adrc card"><div class="in">
   <div class="addr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Satya Sadhana Sansthan</b><br><span data-l="en">Opp. Balaknath Mandir, Tapovan, Rishikesh, India</span><span data-l="ru">Напротив Balaknath Mandir, Тапован, Ришикеш, Индия</span></span></div>
@@ -302,7 +339,7 @@ var LINKS = {
   var GEN = { en: 'Hello! I would like to book a place at the ashram.', ru: 'Здравствуйте! Хочу записаться в ашрам.' };
   function books() {
     [].forEach.call(document.querySelectorAll('[data-book]'), function (a) {
-      var ev = a.getAttribute('data-' + lang), msg = ev ? PRE[lang] + ev : GEN[lang];
+      var ev = a.getAttribute('data-' + lang), msg = a.getAttribute('data-msg-' + lang) || (ev ? PRE[lang] + ev : GEN[lang]);
       a.href = (lang === 'en' ? LINKS.whatsapp_en : LINKS.whatsapp) + '?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
     });
     document.getElementById('tel').href = lang === 'en' ? 'tel:+919783972339' : 'tel:+79645520306';

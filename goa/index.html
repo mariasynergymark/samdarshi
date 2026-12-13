@@ -36,7 +36,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(246,243,239,.92);backdro
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
 .brand{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:21px;text-decoration:none;white-space:nowrap}
 .lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
-.lang button{font:600 12px Jost,sans-serif;letter-spacing:.1em;border:0;background:transparent;color:var(--ink);padding:6px 13px;cursor:pointer}
+.lang button{font:600 14px Jost,sans-serif;letter-spacing:.1em;border:0;background:transparent;color:var(--ink);padding:9px 16px;min-height:40px;min-width:50px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
 :focus-visible{outline:3px solid var(--peach-d);outline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:600 15.5px Jost,sans-serif;text-decoration:none;border-radius:999px;padding:13px 24px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -151,10 +151,18 @@ footer{padding:22px 0 34px;text-align:center;color:var(--mute);font-size:13.5px}
 
 h3{font-size:30px;margin:4px 0 6px}
 .rts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}@media (max-width:1000px){.rts{grid-template-columns:repeat(2,1fr)}}
-.rt{position:relative;padding:24px 24px 22px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}
-.rt p{color:var(--mute);margin-bottom:16px;flex:1}
-.rt .badge{margin-bottom:6px}
-.rt .n{position:absolute;right:18px;top:4px;font-family:"Cormorant Garamond",serif;font-size:96px;font-weight:600;line-height:1;color:rgba(233,164,143,.22);pointer-events:none}
+.rt{padding:22px 22px 20px;display:flex;flex-direction:column;align-items:flex-start}
+.rt .badge{margin-bottom:10px}.rt h3{font-size:27px;font-weight:600;margin-bottom:8px}
+.rt p{color:var(--mute);font-size:15.5px;margin-bottom:16px;flex:1}
+.rt .btn{width:100%}
+@media (max-width:600px){
+ .rts{gap:10px;margin-top:14px}
+ .rt{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 14px 14px;border-radius:18px;column-gap:8px}
+ .rt .badge{order:1;margin:0;padding:5px 10px;font-size:11.5px;letter-spacing:.12em}
+ .rt .btn{order:2;width:auto;padding:7px 15px;font-size:14px}
+ .rt h3{order:3;flex-basis:100%;font-size:22px;margin:8px 0 2px}
+ .rt p{order:4;flex-basis:100%;margin:0;font-size:14.5px;line-height:1.4}
+}
 .bday{background:linear-gradient(135deg,#fff 0,#FBEFEA 100%)}
 .bday .day li{grid-template-columns:72px 1fr}.bday .day .tm{font-size:22px}
 .gal.three{grid-template-columns:repeat(3,1fr);margin-top:10px}.gal.three img{aspect-ratio:4/3}
@@ -176,19 +184,44 @@ h3{font-size:30px;margin:4px 0 6px}
 .mos{grid-template-columns:1fr 1fr;grid-template-rows:auto}.mos img{aspect-ratio:1}.mos .big{grid-column:1/3;grid-row:auto;aspect-ratio:4/3}
 .rl li{grid-template-columns:86px 1fr;row-gap:6px}.rl .btn{grid-column:1/3;justify-self:start}.rl .d{font-size:21px}
 .atm{grid-template-columns:1fr 1fr}}
-.hl{margin-left:auto;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--peach-d);white-space:nowrap}
 .rk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;text-decoration:none;border-left:4px solid var(--peach)}.rk b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(24px,3vw,30px);font-weight:600;line-height:1.15}
-@media (max-width:400px){header .wrap{gap:8px}.brand{font-size:18px}.hl{font-size:13px}.lang button{padding:6px 10px}}
+@media (max-width:400px){header .wrap{gap:8px}.brand{font-size:18px}.lang button{padding:9px 12px;min-width:46px}}
 .chat{display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;background:var(--peach);color:#fff;border-radius:20px;padding:16px 20px;margin:0 auto 22px;max-width:560px;box-shadow:0 10px 24px rgba(203,124,102,.3);transition:transform .15s}.chat:hover{transform:translateY(-2px)}.chat svg{flex:none}.chat b{display:block;font-size:17px}.chat small{display:block;font-size:14px;opacity:.9}.chat .go{margin-left:auto;font-weight:600;white-space:nowrap;background:#fff;color:var(--peach-d);border-radius:999px;padding:8px 14px}
 @media (max-width:480px){.chat{flex-wrap:wrap;gap:10px}.chat svg{display:none}.chat .go{margin-left:0}}
 .onl{display:grid;grid-template-columns:1.2fr 1fr auto;gap:18px 24px;align-items:center;padding:24px 28px}.ot{display:grid;gap:8px}.ot div{display:flex;align-items:baseline;gap:10px}.ot b{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;line-height:1}.ot span{color:var(--mute);font-size:14.5px;font-weight:500}
 @media (max-width:860px){.onl{grid-template-columns:minmax(0,1fr)}.onl .btn{justify-self:start}}
+/* блок записи */
+.contact.card{background:linear-gradient(160deg,#FCE7E0,#F6CFC2);border:2px solid var(--peach);box-shadow:0 18px 40px rgba(203,124,102,.28)}
+.contact .team li{border-color:rgba(31,58,95,.18)}.contact h2 em{color:#A8513D}
+/* ровные отступы и переносы */
+h1,h2,h3,.lead,.chat b,.note,footer .wrap{text-wrap:balance}
+p,li{text-wrap:pretty}
+section{padding:38px 0}
+.hero{padding:30px 0 38px}
+.tight{padding-top:0}
+.goa{margin-top:0}
+.rts,.rooms,.adrc,.meds{margin-top:18px}
+@media (max-width:760px){
+ section{padding:28px 0}
+ .hero{padding:20px 0 28px}
+ .tight{padding-top:0}
+}
+@media (max-width:600px){
+ .rts{margin-top:18px}
+ section:not(.hero) .row .btn,.onl .btn,.rk .btn{width:100%}
+}
+@media (max-width:480px){
+ .soc{flex-wrap:nowrap;gap:5px}.soc a{flex:0 1 44px;width:auto;height:auto;aspect-ratio:1;min-width:0}.soc svg{width:20px;height:20px}
+}
+#schedule{padding-bottom:16px}
+@media (min-width:861px){.onl{grid-template-columns:260px minmax(0,1fr) auto}.onl h2{white-space:nowrap;font-size:34px}}
+@media (max-width:400px){.hero .row .btn{font-size:14.5px;padding-left:8px;padding-right:8px}}
+@media (max-width:600px){#place .btn{width:100%}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
  <a class="brand" href="/">Master Samdarshi</a>
- <a class="hl" href="/"><span data-l="en">Rishikesh</span><span data-l="ru">Ришикеш</span> →</a>
  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="ru" aria-pressed="false">RU</button></div>
 </div></header>
 
@@ -208,7 +241,7 @@ h3{font-size:30px;margin:4px 0 6px}
  <img decoding="async" src="img/n1.jpg" alt="Master Samdarshi" loading="lazy" style="object-position:50% 25%">
  <div class="in">
   <h2><span data-l="en">Master <em>Samdarshi</em></span><span data-l="ru">Мастер <em>Самдарши</em></span></h2>
-  <p class="lead" style="margin-top:6px"><span data-l="en">Swami Prem Samdarshi was born in 1961 in India. Even before meeting his Master, Osho, he practiced Vipassana on his own. In <b>1983</b> he took sannyas from Osho, and after 7 years of intense sadhana, on <b>April 2, 1990</b>, he attained enlightenment.</span><span data-l="ru">Свами Прем Самдарши родился в 1961 году в Индии. Ещё до встречи со своим Мастером, Ошо, сам практиковал Випассану. В <b>1983</b> году принял саньясу у Ошо, а после 7 лет интенсивной садханы, <b>2 апреля 1990</b> года, пришёл к просветлению.</span></p>
+  <p class="lead" style="margin-top:6px"><span data-l="en">Swami Prem Samdarshi was born in 1961 in India. Even before meeting his Master, Osho, he practiced Vipassana on his own. In <b>1983</b> he took sannyas from Osho, and after 7 years of intense sadhana, on <b>April 2, 1990</b>, he attained enlightenment.</span><span data-l="ru">Свами Прем Самдарши родился в 1961 году в Индии. Ещё до встречи со своим Мастером, Ошо, сам практиковал Випассану. В <b>1983</b> году принял саньясу у Ошо, а после 7 лет интенсивной садханы, <b>2&nbsp;апреля&nbsp;1990</b> года, пришёл к просветлению.</span></p>
   <blockquote class="q"><span data-l="en">“All the knowledge of existence showered on me. All my existential questions were answered. Finally, I came home.”</span><span data-l="ru">«Всё знание существования пролилось на меня. На все мои вопросы пришли ответы. Наконец я пришёл домой».</span></blockquote>
   <p class="hint"><span data-l="en">Today he holds satsang retreats in <b>Rishikesh, Manali and Goa</b> and travels to Europe, Russia, Kazakhstan and Kyrgyzstan: satsangs, meditation and answers to seekers' questions.</span><span data-l="ru">Сегодня Мастер проводит сатсанг-ретриты в <b>Ришикеше, Манали и Гоа</b> и ездит в Европу, Россию, Казахстан и Кыргызстан: сатсанги, медитации и ответы на вопросы ищущих.</span></p>
  </div>
@@ -218,10 +251,10 @@ h3{font-size:30px;margin:4px 0 6px}
  <h2><span data-l="en">Weekend <em>retreats</em></span><span data-l="ru">Ретриты <em>по выходным</em></span></h2>
  <p class="lead"><span data-l="en">A retreat is time away from your ordinary life — a special time to give yourself peace and calm.</span><span data-l="ru">Ретрит — это время вдали от повседневной жизни, особое время, чтобы подарить себе покой и тишину.</span></p>
  <div class="rts">
-  <article class="rt card"><span class="n">1</span><span class="badge"><span data-l="en">Jan 23–24</span><span data-l="ru">23–24 янв</span></span><h3><span data-l="en">No Mind</span><span data-l="ru">Вне ума</span></h3><p><span data-l="en">Let the endless chatter of the mind pour out through gibberish — and fall into deep, clear silence.</span><span data-l="ru">Выплесни бесконечную болтовню ума через джиббериш — и упади в глубокую, ясную тишину.</span></p><a class="btn ghost sm" data-book data-en="No Mind Retreat, Goa (Jan 23–24)" data-ru="ретрит «Вне ума», Гоа (23–24 янв)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
-  <article class="rt card"><span class="n">2</span><span class="badge"><span data-l="en">Jan 30–31</span><span data-l="ru">30–31 янв</span></span><h3><span data-l="en">Mystic Rose</span><span data-l="ru">Мистическая роза</span></h3><p><span data-l="en">Laughter, tears and silence. Let go of what you have been carrying for years and open the heart.</span><span data-l="ru">Смех, слёзы и тишина. Отпусти то, что носишь в себе годами, и открой сердце.</span></p><a class="btn ghost sm" data-book data-en="Mystic Rose Retreat, Goa (Jan 30–31)" data-ru="ретрит «Мистическая роза», Гоа (30–31 янв)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
-  <article class="rt card"><span class="n">3</span><span class="badge"><span data-l="en">Feb 6–7</span><span data-l="ru">6–7 фев</span></span><h3><span data-l="en">Om Retreat</span><span data-l="ru">Ом-ретрит</span></h3><p><span data-l="en">Chanting Om together — a vibration that quiets the mind and gathers your energy inside.</span><span data-l="ru">Звучание мантры Ом вместе — вибрация, которая успокаивает ум и собирает энергию внутри.</span></p><a class="btn ghost sm" data-book data-en="Om Retreat, Goa (Feb 6–7)" data-ru="Ом-ретрит, Гоа (6–7 фев)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
-  <article class="rt card"><span class="n">4</span><span class="badge"><span data-l="en">Feb 13–14</span><span data-l="ru">13–14 фев</span></span><h3><span data-l="en">Vipassana</span><span data-l="ru">Випассана</span></h3><p><span data-l="en">Watching the breath in silence. Learning to be a witness — of the body, thoughts and feelings.</span><span data-l="ru">Наблюдение за дыханием в тишине. Учимся быть свидетелем — тела, мыслей и чувств.</span></p><a class="btn ghost sm" data-book data-en="Vipassana Retreat, Goa (Feb 13–14)" data-ru="Випассана-ретрит, Гоа (13–14 фев)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
+  <article class="rt card"><span class="badge"><span data-l="en">Jan 23–24</span><span data-l="ru">23–24 янв</span></span><h3><span data-l="en">No Mind</span><span data-l="ru">Вне ума</span></h3><p><span data-l="en">Let the endless chatter of the mind pour out through gibberish — and fall into deep, clear silence.</span><span data-l="ru">Выплесни бесконечную болтовню ума через джиббериш — и упади в глубокую, ясную тишину.</span></p><a class="btn" data-book data-en="No Mind Retreat, Goa (Jan 23–24)" data-ru="ретрит «Вне ума», Гоа (23–24 янв)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
+  <article class="rt card"><span class="badge"><span data-l="en">Jan 30–31</span><span data-l="ru">30–31 янв</span></span><h3><span data-l="en">Mystic Rose</span><span data-l="ru">Мистическая роза</span></h3><p><span data-l="en">Laughter, tears and silence. Let go of what you have been carrying for years and open the heart.</span><span data-l="ru">Смех, слёзы и тишина. Отпусти то, что носишь в себе годами, и открой сердце.</span></p><a class="btn" data-book data-en="Mystic Rose Retreat, Goa (Jan 30–31)" data-ru="ретрит «Мистическая роза», Гоа (30–31 янв)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
+  <article class="rt card"><span class="badge"><span data-l="en">Feb 6–7</span><span data-l="ru">6–7 фев</span></span><h3><span data-l="en">Om Retreat</span><span data-l="ru">Ом-ретрит</span></h3><p><span data-l="en">Chanting Om together — a vibration that quiets the mind and gathers your energy inside.</span><span data-l="ru">Звучание мантры Ом вместе — вибрация, которая успокаивает ум и собирает энергию внутри.</span></p><a class="btn" data-book data-en="Om Retreat, Goa (Feb 6–7)" data-ru="Ом-ретрит, Гоа (6–7 фев)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
+  <article class="rt card"><span class="badge"><span data-l="en">Feb 13–14</span><span data-l="ru">13–14 фев</span></span><h3><span data-l="en">Vipassana</span><span data-l="ru">Випассана</span></h3><p><span data-l="en">Watching the breath in silence. Learning to be a witness — of the body, thoughts and feelings.</span><span data-l="ru">Наблюдение за дыханием в тишине. Учимся быть свидетелем — тела, мыслей и чувств.</span></p><a class="btn" data-book data-en="Vipassana Retreat, Goa (Feb 13–14)" data-ru="Випассана-ретрит, Гоа (13–14 фев)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
  </div>
 </div></section>
 
@@ -256,7 +289,7 @@ h3{font-size:30px;margin:4px 0 6px}
 
 
 
-<section id="sangha" style="padding-top:10px"><div class="wrap">
+<section id="sangha" class="tight"><div class="wrap">
  <div class="atm"><img decoding="async" src="img/hug1.jpg" alt="" loading="lazy"><img decoding="async" src="img/hug3.jpg" alt="" loading="lazy" style="object-position:40% 40%"><img decoding="async" src="img/hug4.jpg" alt="" loading="lazy" style="object-position:50% 30%"><img decoding="async" src="img/hug5.jpg" alt="" loading="lazy"></div>
 </div></section>
 
@@ -276,7 +309,7 @@ h3{font-size:30px;margin:4px 0 6px}
 
 
 </main>
-<section id="online" style="padding-top:10px"><div class="wrap"><div class="onl card">
+<section id="online"><div class="wrap"><div class="onl card">
  <div>
   <div class="k" style="margin-bottom:6px"><span data-l="en">Online · Zoom</span><span data-l="ru">Онлайн · Zoom</span></div>
   <h2><span data-l="en">Online <em>meditation</em></span><span data-l="ru">Онлайн-<em>медитация</em></span></h2>
@@ -286,7 +319,7 @@ h3{font-size:30px;margin:4px 0 6px}
  <a class="btn" href="https://t.me/MasterSamdarshibot" target="_blank" rel="noopener"><span data-l="en">Open the Telegram bot</span><span data-l="ru">Открыть Telegram-бота</span></a>
 </div></div></section>
 
-<section id="rishikesh" style="padding-top:10px"><div class="wrap"><a class="rk card" href="/">
+<section id="rishikesh"><div class="wrap"><a class="rk card" href="/">
  <span><span class="k" style="margin-bottom:6px"><span data-l="en">Before Goa · Dec 20 – Jan 20</span><span data-l="ru">До Гоа · 20 дек – 20 янв</span></span><b><span data-l="en">Winter retreat in Rishikesh, at the Master's Ashram</span><span data-l="ru">Зимний ретрит в Ришикеше, в Ашраме Мастера</span></b></span>
  <span class="btn"><span data-l="en">See Rishikesh</span><span data-l="ru">Смотреть Ришикеш</span> →</span>
 </a></div></section>
