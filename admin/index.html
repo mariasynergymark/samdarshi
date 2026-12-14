@@ -40,16 +40,17 @@ th{color:var(--mut);font-weight:400;font-size:13px;border-top:0}td:first-child,t
 details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 summary b{font-weight:600}.badge{background:var(--acc);color:#fff;border-radius:20px;padding:1px 10px;font-size:13px}
 @media(max-width:700px){.bar{position:static}}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.lg{display:flex;gap:6px}
 ol{list-style:none;margin:8px 0 0;padding:0}ol li{display:flex;gap:12px;padding:3px 0;font-size:15px}
 ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-weight:600}
 </style>
 </head>
 <body>
 <main>
-<h1>Статистика сайта</h1>
+<div class="head"><h1 id="title">Статистика сайта</h1><div class="lg"><button type="button" data-lg="ru">RU</button><button type="button" data-lg="en">EN</button></div></div>
 <div class="bar">
-  <label>с <input type="date" id="from"></label>
-  <label>по <input type="date" id="to"></label>
+  <label><span id="lfrom">с</span> <input type="date" id="from"></label>
+  <label><span id="lto">по</span> <input type="date" id="to"></label>
   <button type="button" data-q="0">Сегодня</button>
   <button type="button" data-q="1">Вчера</button>
   <button type="button" data-q="all">Всё время</button>
@@ -70,7 +71,39 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
   } catch (e) {}
   var $ = function (id) { return document.getElementById(id); };
   var out = $('out'), msg = $('msg'), tip = $('tip'), events = [], sessions = [], onlyWrote = false, shown = 30;
-  var NEED = 'Откройте эту страницу по ссылке из бота: напишите @MasterSamdarshibot команду /stats.';
+  /* язык админки: RU или EN */
+  var LANG = '';
+  try { LANG = localStorage.getItem('adm-lang') || ''; } catch (e) {}
+  if (LANG !== 'ru' && LANG !== 'en') LANG = /^ru|^uk|^be|^kk/i.test(navigator.language || '') ? 'ru' : 'en';
+  function L(ru, en) { return LANG === 'en' ? en : ru; }
+  var DICT = { 'Россия': 'Russia', 'Беларусь': 'Belarus', 'Казахстан': 'Kazakhstan', 'Киргизия': 'Kyrgyzstan', 'Узбекистан': 'Uzbekistan', 'Украина': 'Ukraine', 'Индия': 'India', 'Непал': 'Nepal', 'Грузия': 'Georgia', 'Армения': 'Armenia', 'Израиль': 'Israel', 'ОАЭ': 'UAE', 'Таиланд': 'Thailand', 'Тайвань': 'Taiwan', 'Китай': 'China', 'Сингапур': 'Singapore', 'Великобритания': 'United Kingdom', 'Германия': 'Germany', 'Франция': 'France', 'Испания': 'Spain', 'Италия': 'Italy', 'Польша': 'Poland', 'Литва': 'Lithuania', 'Латвия': 'Latvia', 'Эстония': 'Estonia', 'Сербия': 'Serbia', 'Турция': 'Turkey', 'США': 'USA', 'Канада': 'Canada', 'не определено': 'unknown',
+    'Яндекс': 'Yandex', 'прямой заход': 'direct visit', 'Телефон': 'Phone', 'Компьютер': 'Computer', 'Русский': 'Russian', 'Английский': 'English',
+    'WhatsApp (русский номер)': 'WhatsApp (Russian number)', 'WhatsApp (английский номер)': 'WhatsApp (English number)', 'Позвонить': 'Phone call', 'Telegram Анушке': 'Telegram to Anushka', 'Telegram по орг. вопросам': 'Telegram, organisation questions',
+    'Бот онлайн-медитаций': 'Online meditation bot', 'Чат поездки в Индию': 'India trip chat', 'Telegram-канал': 'Telegram channel', 'ВКонтакте': 'VK', 'Карта': 'Map', 'Сайт samdarshi.com': 'samdarshi.com website', 'Переход на страницу Гоа': 'Went to the Goa page', 'Переход на главную': 'Went to the home page', 'кнопка': 'button',
+    'О Мастере': 'About the Master', 'Что такое сатсанг': 'What is satsang', 'Программы в Ришикеше': 'Rishikesh programmes', 'Первый шаг к Самадхи': 'First Step to Samadhi', 'Комнаты': 'Rooms', 'Как нас найти': 'How to find us', 'Сезон в Гоа': 'Goa season', 'Онлайн-медитация': 'Online meditation', 'Записаться (конец страницы)': 'Booking (end of page)', 'Ретриты в Гоа': 'Goa retreats', 'Место в Гоа': 'Our space in Goa', 'Расписание в Гоа': 'Goa schedule', 'День рождения Мастера': "Master's Birthday",
+    'ретрит «Вне ума», Гоа (23–24 янв)': 'No Mind Retreat, Goa (Jan 23–24)', 'ретрит «Мистическая роза», Гоа (30–31 янв)': 'Mystic Rose Retreat, Goa (Jan 30–31)', 'Ом-ретрит, Гоа (6–7 фев)': 'Om Retreat, Goa (Feb 6–7)', 'Випассана-ретрит, Гоа (13–14 фев)': 'Vipassana Retreat, Goa (Feb 13–14)' };
+  function tr(x) { return LANG === 'en' && Object.prototype.hasOwnProperty.call(DICT, x) ? DICT[x] : x; }
+  function prog(p) { return p === 'общая' ? L('Общая кнопка внизу страницы', 'General button at the bottom') : tr(p); }
+  /* названия нажатий приходят с сайта по-русски; для EN переводим */
+  function nm(n) {
+    var m;
+    if (LANG !== 'en' || !n) return n;
+    if ((m = /^Записаться: (.*) · (.*)$/.exec(n))) return 'Book: ' + prog(m[1]) + ' · ' + tr(m[2]);
+    if ((m = /^Кнопка «(.*?)»(?: · (.*))?$/.exec(n))) return 'Button “' + tr(m[1]) + '”' + (m[2] ? ' · ' + prog(m[2]) : '');
+    if ((m = /^Язык: (.*)$/.exec(n))) return 'Language: ' + m[1];
+    return tr(n);
+  }
+  var NEED = L('Откройте эту страницу по ссылке из бота: напишите @MasterSamdarshibot команду /stats.', 'Open this page with the link from the bot: send /stats to @MasterSamdarshibot.');
+  var DOWN = L('Сервер не отвечает, нажмите «Обновить».', 'The server is not responding, press “Refresh”.');
+  document.documentElement.lang = LANG;
+  document.title = $('title').textContent = L('Статистика сайта', 'Site statistics');
+  $('lfrom').textContent = L('с', 'from'); $('lto').textContent = L('по', 'to');
+  [['[data-q="0"]', 'Сегодня', 'Today'], ['[data-q="1"]', 'Вчера', 'Yesterday'], ['[data-q="all"]', 'Всё время', 'All time'], ['#reload', 'Обновить', 'Refresh']].forEach(function (b) { document.querySelector(b[0]).textContent = L(b[1], b[2]); });
+  msg.textContent = L('Загружаю…', 'Loading…');
+  [].forEach.call(document.querySelectorAll('[data-lg]'), function (x) {
+    x.setAttribute('aria-pressed', x.getAttribute('data-lg') === LANG);
+    x.addEventListener('click', function () { try { localStorage.setItem('adm-lang', x.getAttribute('data-lg')); } catch (e) {} location.reload(); });
+  });
   /* названия программ берём с самих страниц, чтобы нулевые тоже были видны */
   var PROGRAMS = { 'Главная': [], 'Гоа': [] };
 
@@ -78,12 +111,13 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
   function add(p) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) p.appendChild(arguments[i]); return p; }
   function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function day(ts) { return iso(new Date(ts * 1000)); }
-  function human(s) { return s.slice(8) + '.' + s.slice(5, 7); }
-  function clock(ts) { return new Date(ts * 1000).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); }
-  function dur(s) { return s < 60 ? s + ' с' : Math.floor(s / 60) + ' мин ' + (s % 60) + ' с'; }
+  function human(s) { return L(s.slice(8) + '.' + s.slice(5, 7), ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][s.slice(5, 7) - 1] + ' ' + Number(s.slice(8))); }
+  function clock(ts) { return new Date(ts * 1000).toLocaleTimeString(L('ru-RU', 'en-GB'), { hour: '2-digit', minute: '2-digit' }); }
+  function dur(s) { return s < 60 ? s + L(' с', ' s') : Math.floor(s / 60) + L(' мин ', ' min ') + (s % 60) + L(' с', ' s'); }
   function pct(a, b) { return b ? Math.round(100 * a / b) + '%' : '—'; }
   function plural(n, one, few, many) { var a = n % 10, b = n % 100; return n + ' ' + (a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many); }
-  function who(n) { return plural(n, 'человек', 'человека', 'человек'); }
+  function who(n) { return L(plural(n, 'человек', 'человека', 'человек'), n + (n === 1 ? ' person' : ' people')); }
+  function times_(n) { return L(plural(n, 'раз', 'раза', 'раз'), n + (n === 1 ? ' time' : ' times')); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function uniq(list) { var m = {}; list.forEach(function (x) { m[x.v] = 1; }); return Object.keys(m).length; }
   function group(list, fn) { var m = new Map(); list.forEach(function (x) { var k = fn(x); if (k === null) return; if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return Array.from(m); }
@@ -136,7 +170,7 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
 
   function box(title, note, cls) { var b = el('section', null, 'box' + (cls ? ' ' + cls : '')); return add(b, el('h2', title), note && el('div', note, 'small')); }
   function table(head, rows) {
-    if (!rows.length) return el('p', 'Пока пусто.', 'mut');
+    if (!rows.length) return el('p', L('Пока пусто.', 'Nothing yet.'), 'mut');
     var wrap = el('div', null, 'scroll'), t = el('table'), tr = el('tr');
     head.forEach(function (h) { add(tr, el('th', h)); }); add(t, tr);
     rows.forEach(function (r) { var line = el('tr'); r.forEach(function (c) { add(line, el('td', c)); }); add(t, line); });
@@ -151,10 +185,10 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
   }
   function part(boxEl, title, items, total) {
     add(boxEl, el('h3', title));
-    if (!items.length) add(boxEl, el('div', 'пока никто', 'small'));
+    if (!items.length) add(boxEl, el('div', L('пока никто', 'nobody yet'), 'small'));
     items.forEach(function (i) {
       var p = uniq(i[1]);
-      add(boxEl, row(i[0], p, total, i[1].length > p ? who(p) + ' · ' + plural(i[1].length, 'раз', 'раза', 'раз') : undefined));
+      add(boxEl, row(nm(i[0]), p, total, i[1].length > p ? who(p) + ' · ' + times_(i[1].length) : undefined));
     });
   }
   function named(list, names) { return names.map(function (n) { return [n, list.filter(function (e) { return channel(e.n) === n; })]; }); }
@@ -170,34 +204,34 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
     var views = here.filter(function (e) { return e.t === 'view'; }), clicks = here.filter(isClick);
     var total = uniq(here), b = box(title, null, 'page'), nums = el('div', null, 'nums');
     var wrote = uniq(clicks.filter(function (e) { return e.g === 'contact'; }));
-    [[total, 'человек на странице'], [views.length, 'раз открыли'], [wrote, 'написали или позвонили']].forEach(function (n) {
+    [[total, L('человек на странице', 'people on the page')], [views.length, L('раз открыли', 'page opens')], [wrote, L('написали или позвонили', 'wrote or called')]].forEach(function (n) {
       add(nums, add(el('div'), el('b', String(n[0])), el('span', n[1])));
     });
     add(b, nums);
 
     var names = PROGRAMS[page].slice();
     clicks.forEach(function (e) { var p = program(e.n); if (p && names.indexOf(p) < 0) names.push(p); });
-    part(b, 'Нажали «Записаться»', names.map(function (n) {
-      return [n === 'общая' ? 'Общая кнопка внизу страницы' : cap(n), clicks.filter(function (e) { return program(e.n) === n; })];
+    part(b, L('Нажали «Записаться»', 'Pressed “Book”'), names.map(function (n) {
+      return [cap(prog(n)), clicks.filter(function (e) { return program(e.n) === n; })];
     }), total);
-    part(b, 'Нажали связаться: куда написали', named(clicks.filter(function (e) { return e.g === 'contact'; }), CONTACTS), total);
+    part(b, L('Нажали связаться: куда написали', 'Pressed contact: where they wrote'), named(clicks.filter(function (e) { return e.g === 'contact'; }), CONTACTS), total);
 
     function by(name) { return clicks.filter(function (e) { return e.n === name; }); }
-    part(b, 'Перешли в Telegram', [['Канал Мастера', by('Telegram-канал')], ['Чат поездки в Индию', by('Чат поездки в Индию')], ['Бот онлайн-медитаций', by('Бот онлайн-медитаций')]], total);
+    part(b, L('Перешли в Telegram', 'Went to Telegram'), [[L('Канал Мастера', 'Master’s channel'), by('Telegram-канал')], ['Чат поездки в Индию', by('Чат поездки в Индию')], ['Бот онлайн-медитаций', by('Бот онлайн-медитаций')]], total);
 
     var sec = here.filter(function (e) { return e.g === 'sec'; });
     var onlineBtn = clicks.filter(function (e) { return /^Кнопка «Онлайн-медитация/.test(e.n); });
-    part(b, 'Онлайн-медитация', [['Долистали до этого блока', sec.filter(function (e) { return e.n === 'Онлайн-медитация'; })], ['Нажали «Онлайн-медитация» наверху', onlineBtn], ['Открыли Telegram-бота', by('Бот онлайн-медитаций')]].filter(function (i) { return page === 'Главная' || i[0].indexOf('наверху') < 0; }), total);
+    part(b, L('Онлайн-медитация', 'Online meditation'), [[L('Долистали до этого блока', 'Scrolled to this block'), sec.filter(function (e) { return e.n === 'Онлайн-медитация'; })]].concat(page === 'Главная' ? [[L('Нажали «Онлайн-медитация» наверху', 'Pressed “Online meditation” at the top'), onlineBtn]] : [], [[L('Открыли Telegram-бота', 'Opened the Telegram bot'), by('Бот онлайн-медитаций')]]), total);
 
     var used = /^Записаться: |^Telegram-канал$|^Чат поездки|^Бот онлайн|^Кнопка «Онлайн-медитация/;
     var rest = group(clicks.filter(function (e) { return !used.test(e.n) && e.g !== 'contact'; }), function (e) { return e.n; });
     rest.sort(function (p, q) { return uniq(q[1]) - uniq(p[1]); });
-    part(b, 'Переходы, соцсети и другие кнопки', rest, total);
+    part(b, L('Переходы, соцсети и другие кнопки', 'Links, social media and other buttons'), rest, total);
 
-    add(b, el('h3', 'До какого места долистали'));
+    add(b, el('h3', L('До какого места долистали', 'How far they scrolled')));
     BLOCKS[page].forEach(function (x) {
       var p = uniq(sec.filter(function (e) { return e.n === x[1]; }));
-      add(b, row(x[1], p, total, p ? who(p) + ' · ' + pct(p, total) : '0'));
+      add(b, row(tr(x[1]), p, total, p ? who(p) + ' · ' + pct(p, total) : '0'));
     });
     return b;
   }
@@ -216,7 +250,8 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
     return add(el('div'), c, ax);
   }
   function inRange(a, b) { return sessions.filter(function (s) { var d = day(s.start); return d >= a && d <= b; }); }
-  var STEPS = ['Зашли на сайт', 'Задержались (больше 15 секунд)', 'Дошли до программ и дат', 'Долистали до конца, где запись', 'Нажали написать или позвонить'];
+  var STEPS = L(['Зашли на сайт', 'Задержались (больше 15 секунд)', 'Дошли до программ и дат', 'Долистали до конца, где запись', 'Нажали написать или позвонить'],
+    ['Came to the site', 'Stayed (over 15 seconds)', 'Reached the programmes and dates', 'Scrolled to booking at the end', 'Pressed write or call']);
 
   function render() {
     var a = $('from').value, b = $('to').value;
@@ -226,10 +261,10 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
     var ev = []; list.forEach(function (s) { ev = ev.concat(s.ev); });
     var wrote = uniq(list.filter(function (s) { return s.wrote; }));
     var times = list.map(function (s) { return s.time; }).sort(function (p, q) { return p - q; }), median = times.length ? times[Math.floor(times.length / 2)] : 0;
-    if (!list.length) add(out, add(box('За эти даты пока никто не заходил'), el('p', 'Счётчик работает с 12 декабря 2026. Ваши заходы с устройств, где открыта админка, не считаются.', 'mut')));
+    if (!list.length) add(out, add(box(L('За эти даты пока никто не заходил', 'No visitors for these dates yet')), el('p', L('Счётчик работает с 12 декабря 2026. Ваши заходы с устройств, где открыта админка, не считаются.', 'The counter has been running since 12 December 2026. Your own visits from devices with the admin page open are not counted.'), 'mut')));
 
     var tiles = el('div', null, 'tiles');
-    [[people, 'человек зашло на сайт'], [wrote, 'нажали написать или позвонить'], [pct(wrote, people), 'из зашедших захотели связаться'], [dur(median), 'обычное время на сайте']].forEach(function (c) {
+    [[people, L('человек зашло на сайт', 'people visited')], [wrote, L('нажали написать или позвонить', 'pressed write or call')], [pct(wrote, people), L('из зашедших захотели связаться', 'of visitors wanted to get in touch')], [dur(median), L('обычное время на сайте', 'typical time on the site')]].forEach(function (c) {
       add(tiles, add(el('div', null, 'box'), el('b', String(c[0])), el('span', c[1])));
     });
     add(out, tiles);
@@ -239,23 +274,24 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
     var programs = group(ev.filter(isClick), function (e) { var p = program(e.n); return p === 'общая' ? null : p; }).map(function (g) { return [g[0], uniq(g[1])]; }).sort(function (p, q) { return q[1] - p[1]; });
 
     if (list.length) {
-      var main = box('Что это значит', null, 'main-box'), ul = el('ul');
-      add(ul, el('li', 'Страницу Ришикеша посмотрели ' + who(uniq(ev.filter(function (e) { return e.p === 'Главная'; }))) + ', страницу Гоа — ' + who(uniq(ev.filter(function (e) { return e.p === 'Гоа'; }))) + '.'));
-      add(ul, el('li', programs.length ? 'Чаще всего нажимают «Записаться» на: ' + programs[0][0] + ' (' + who(programs[0][1]) + ').' : 'Кнопку «Записаться» на конкретную программу пока не нажимали.'));
-      add(ul, el('li', 'Больше всего людей приходит отсюда: ' + sources[0][0] + ' (' + who(sources[0][1]) + ').'));
+      var main = box(L('Что это значит', 'What it means'), null, 'main-box'), ul = el('ul');
+      var rk = who(uniq(ev.filter(function (e) { return e.p === 'Главная'; }))), ga = who(uniq(ev.filter(function (e) { return e.p === 'Гоа'; })));
+      add(ul, el('li', L('Страницу Ришикеша посмотрели ' + rk + ', страницу Гоа — ' + ga + '.', 'Rishikesh page: ' + rk + '. Goa page: ' + ga + '.')));
+      add(ul, el('li', programs.length ? L('Чаще всего нажимают «Записаться» на: ', 'The most pressed “Book” is: ') + prog(programs[0][0]) + ' (' + who(programs[0][1]) + ').' : L('Кнопку «Записаться» на конкретную программу пока не нажимали.', 'Nobody has pressed “Book” for a particular programme yet.')));
+      add(ul, el('li', L('Больше всего людей приходит отсюда: ', 'Most people come from: ') + tr(sources[0][0]) + ' (' + who(sources[0][1]) + ').'));
       var drop = 1; for (var i = 2; i < 5; i++) if (funnel[i - 1] - funnel[i] > funnel[drop - 1] - funnel[drop]) drop = i;
-      if (funnel[drop - 1] > funnel[drop]) add(ul, el('li', 'Больше всего людей теряется перед шагом «' + STEPS[drop] + '»: ' + who(funnel[drop - 1] - funnel[drop]) + '. Это место сайта стоит усилить первым.'));
-      add(main, ul, people < 20 ? el('div', 'Людей пока мало, поэтому выводы предварительные.', 'small') : null);
+      if (funnel[drop - 1] > funnel[drop]) add(ul, el('li', L('Больше всего людей теряется перед шагом «', 'Most people drop off before the step “') + STEPS[drop] + L('»: ', '”: ') + who(funnel[drop - 1] - funnel[drop]) + L('. Это место сайта стоит усилить первым.', '. This part of the site is the first one to improve.')));
+      add(main, ul, people < 20 ? el('div', L('Людей пока мало, поэтому выводы предварительные.', 'Not many visitors yet, so these conclusions are preliminary.'), 'small') : null);
       add(out, main);
     }
 
-    add(out, add(el('div', null, 'two'), pageBox('Главная', 'Ришикеш (главная страница)', ev), pageBox('Гоа', 'Гоа', ev)));
+    add(out, add(el('div', null, 'two'), pageBox('Главная', L('Ришикеш (главная страница)', 'Rishikesh (home page)'), ev), pageBox('Гоа', L('Гоа', 'Goa'), ev)));
     if (!list.length) return;
 
     var two = el('div', null, 'two');
-    var f = box('Путь до заявки', 'сколько людей дошли до каждого шага');
+    var f = box(L('Путь до заявки', 'Path to a request'), L('сколько людей дошли до каждого шага', 'how many people reached each step'));
     STEPS.forEach(function (n, i) { add(f, row(n, funnel[i], funnel[0], funnel[i] + ' · ' + pct(funnel[i], funnel[0]))); });
-    add(out, add(two, f, add(box('Откуда пришли', 'и кто из них написал'), table(['Источник', 'Людей', 'Написали', '%'], sources.map(function (s) { return [s[0], s[1], s[2], pct(s[2], s[1])]; })))));
+    add(out, add(two, f, add(box(L('Откуда пришли', 'Where they came from'), L('и кто из них написал', 'and who wrote')), table(L(['Источник', 'Людей', 'Написали', '%'], ['Source', 'People', 'Wrote', '%']), sources.map(function (s) { return [tr(s[0]), s[1], s[2], pct(s[2], s[1])]; })))));
 
     var oneDay = a === b, keys = [], points = [], wpoints = [];
     if (oneDay) for (var h = 0; h < 24; h++) keys.push(h);
@@ -268,36 +304,36 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
       var label = oneDay ? k + ':00' : human(k);
       points.push([label, uniq(here)]); wpoints.push([label, uniq(here.filter(function (s) { return s.wrote; }))]);
     });
-    if (points.length) add(out, add(el('div', null, 'two'), add(box(oneDay ? 'Люди по часам' : 'Люди по дням'), chart(points)), add(box(oneDay ? 'Написали, по часам' : 'Написали, по дням'), chart(wpoints))));
+    if (points.length) add(out, add(el('div', null, 'two'), add(box(oneDay ? L('Люди по часам', 'People by hour') : L('Люди по дням', 'People by day')), chart(points)), add(box(oneDay ? L('Написали, по часам', 'Wrote, by hour') : L('Написали, по дням', 'Wrote, by day')), chart(wpoints))));
 
-    var geo = box('Что за люди', 'страна определяется по часовому поясу'), cols = el('div', null, 'two');
-    [['Страна', 'country'], ['Устройство', 'device'], ['Язык сайта', 'lang']].forEach(function (c) {
-      add(cols, table([c[0], 'Людей', '%'], group(list, function (s) { return s[c[1]]; }).map(function (g) { var n = uniq(g[1]); return [g[0], n, pct(n, people)]; }).sort(function (p, q) { return q[1] - p[1]; })));
+    var geo = box(L('Что за люди', 'Who they are'), L('страна определяется по часовому поясу', 'the country is guessed from the time zone')), cols = el('div', null, 'two');
+    [[L('Страна', 'Country'), 'country'], [L('Устройство', 'Device'), 'device'], [L('Язык сайта', 'Site language'), 'lang']].forEach(function (c) {
+      add(cols, table([c[0], L('Людей', 'People'), '%'], group(list, function (s) { return s[c[1]]; }).map(function (g) { var n = uniq(g[1]); return [tr(g[0]), n, pct(n, people)]; }).sort(function (p, q) { return q[1] - p[1]; })));
     });
     add(out, add(geo, cols));
     add(out, peopleBox(list));
   }
 
   function peopleBox(list) {
-    var b = box('Кто что делал', 'Имён сайт не знает: имя вы увидите, когда человек напишет. Нажмите на строку, чтобы увидеть весь путь.');
-    var filt = el('button', 'Только те, кто нажал связаться'); filt.type = 'button'; filt.setAttribute('aria-pressed', onlyWrote);
+    var b = box(L('Кто что делал', 'What each visitor did'), L('Имён сайт не знает: имя вы увидите, когда человек напишет. Нажмите на строку, чтобы увидеть весь путь.', 'The site does not know names: you will see a name when the person writes. Tap a line to see the whole path.'));
+    var filt = el('button', L('Только те, кто нажал связаться', 'Only those who pressed contact')); filt.type = 'button'; filt.setAttribute('aria-pressed', onlyWrote);
     filt.style.margin = '10px 0'; filt.addEventListener('click', function () { onlyWrote = !onlyWrote; var y = scrollY; render(); scrollTo(0, y); }); add(b, filt);
     var rows = list.filter(function (s) { return !onlyWrote || s.wrote; });
     rows.slice(0, shown).forEach(function (s) {
       var d = el('details'), sm = el('summary');
-      add(sm, el('b', human(day(s.start)) + ' ' + clock(s.start)), el('span', s.country), el('span', s.device), el('span', 'из: ' + s.source), el('span', dur(s.time), 'mut'),
-        el('span', s.n ? (s.n + 1) + '-й визит' : 'первый визит', 'mut'), s.wrote ? el('span', 'нажал(а) связаться', 'badge') : null);
+      add(sm, el('b', human(day(s.start)) + ' ' + clock(s.start)), el('span', tr(s.country)), el('span', tr(s.device)), el('span', L('из: ', 'from: ') + tr(s.source)), el('span', dur(s.time), 'mut'),
+        el('span', s.n ? L((s.n + 1) + '-й визит', 'visit no. ' + (s.n + 1)) : L('первый визит', 'first visit'), 'mut'), s.wrote ? el('span', L('нажал(а) связаться', 'pressed contact'), 'badge') : null);
       var ol = el('ol');
       s.ev.forEach(function (e) {
         if (e.g === 'leave') return;
-        var page = e.p === 'Гоа' ? 'Гоа' : 'Ришикеш';
-        var text = e.t === 'view' ? 'Открыта страница «' + page + '»' : e.g === 'sec' ? 'Долистано до: ' + e.n : 'Нажато: ' + e.n;
+        var page = e.p === 'Гоа' ? L('Гоа', 'Goa') : L('Ришикеш', 'Rishikesh');
+        var text = e.t === 'view' ? L('Открыта страница «', 'Opened the page “') + page + L('»', '”') : e.g === 'sec' ? L('Долистано до: ', 'Scrolled to: ') + tr(e.n) : L('Нажато: ', 'Pressed: ') + nm(e.n);
         add(ol, add(el('li'), el('time', clock(e.ts)), el('span', text, isClick(e) ? 'c' : '')));
       });
       add(b, add(d, sm, ol));
     });
-    if (!rows.length) add(b, el('p', 'Таких визитов пока нет.', 'mut'));
-    if (rows.length > shown) { var more = el('button', 'Показать ещё'); more.type = 'button'; more.addEventListener('click', function () { shown += 30; var y = scrollY; render(); scrollTo(0, y); }); add(b, more); }
+    if (!rows.length) add(b, el('p', L('Таких визитов пока нет.', 'No such visits yet.'), 'mut'));
+    if (rows.length > shown) { var more = el('button', L('Показать ещё', 'Show more')); more.type = 'button'; more.addEventListener('click', function () { shown += 30; var y = scrollY; render(); scrollTo(0, y); }); add(b, more); }
     return b;
   }
 
@@ -316,8 +352,15 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
   function programs(url, page) {
     return fetch(url).then(function (r) { return r.text(); }).then(function (html) {
       var names = [];
-      new DOMParser().parseFromString(html, 'text/html').querySelectorAll('[data-book]').forEach(function (x) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      doc.querySelectorAll('[data-book]').forEach(function (x) {
         var n = x.getAttribute('data-ru') || 'общая'; if (names.indexOf(n) < 0) names.push(n);
+        var en = x.getAttribute('data-en'); if (en) DICT[n] = en;
+      });
+      /* подписи кнопок: русская → английская, из самой страницы */
+      doc.querySelectorAll('[data-l="ru"]').forEach(function (x) {
+        var pair = x.parentNode.querySelector(':scope > [data-l="en"]'), ru = x.textContent.replace(/\s+/g, ' ').trim().slice(0, 50);
+        if (pair && ru && !(ru in DICT)) DICT[ru] = pair.textContent.replace(/\s+/g, ' ').trim();
       });
       PROGRAMS[page] = names;
     }).catch(function () {});
@@ -328,13 +371,13 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
       return fetch(API, { method: 'POST', body: key });
     }).then(function (r) {
       if (r.status === 403) throw new Error(NEED);
-      if (!r.ok) throw new Error('Сервер не отвечает, нажмите «Обновить».');
+      if (!r.ok) throw new Error(DOWN);
       return r.json();
     }).then(function (data) {
       events = data; build();
-      msg.textContent = 'Обновлено в ' + clock(Date.now() / 1000) + '. Свои заходы с этого устройства не считаются.';
+      msg.textContent = L('Обновлено в ', 'Updated at ') + clock(Date.now() / 1000) + L('. Свои заходы с этого устройства не считаются.', '. Your own visits from this device are not counted.');
       render();
-    }).catch(function (e) { msg.textContent = e instanceof TypeError ? 'Сервер не отвечает, нажмите «Обновить».' : e.message; });
+    }).catch(function (e) { msg.textContent = e instanceof TypeError ? DOWN : e.message; });
   }
   $('reload').addEventListener('click', load);
   load();
