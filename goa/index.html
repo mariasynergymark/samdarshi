@@ -177,7 +177,7 @@ h3{font-size:30px;margin:4px 0 6px}
 .split{display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden}.split.rev{grid-template-columns:1.1fr .9fr}.split.rev>img{order:2}
 .split>img{width:100%;height:100%;object-fit:cover;min-height:360px}.split .in{padding:30px 30px 28px}
 .addrrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
-.mos{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:10px;margin-top:12px}.mos img{width:100%;height:100%;object-fit:cover;border-radius:18px}.mos .big{grid-row:1/3}
+.mos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.mos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}.mos .big{grid-row:1/3}
 .rl{list-style:none;margin-top:14px}.rl li{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.rl li:last-child{border:0}.rl .d{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;line-height:1}.rl b{font-weight:600;font-size:17px}
 .atm{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.atm img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
 @media (max-width:760px){.split,.split.rev{grid-template-columns:minmax(0,1fr)}.split.rev>img{order:0}.split>img{min-height:0;aspect-ratio:4/3}.split .in{padding:22px 20px}
@@ -214,9 +214,43 @@ section{padding:38px 0}
  .soc{flex-wrap:nowrap;gap:5px}.soc a{flex:0 1 44px;width:auto;height:auto;aspect-ratio:1;min-width:0}.soc svg{width:20px;height:20px}
 }
 #schedule{padding-bottom:16px}
-@media (min-width:861px){.onl{grid-template-columns:260px minmax(0,1fr) auto}.onl h2{white-space:nowrap;font-size:34px}}
+@media (min-width:861px){.onl{grid-template-columns:245px minmax(0,1fr) auto;column-gap:20px}.onl h2{white-space:nowrap;font-size:31px}}
 @media (max-width:400px){.hero .row .btn{font-size:14.5px;padding-left:8px;padding-right:8px}}
 @media (max-width:600px){#place .btn{width:100%}}
+/* ретриты: одна плашка */
+.wknd{overflow:hidden;border:2px solid var(--peach);box-shadow:0 18px 40px rgba(203,124,102,.2)}
+.wknd>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 75%}
+.wknd .in{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;padding:30px}
+.wknd .lead{margin-top:6px}
+.wknd .pick{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:22px 0 10px}
+.wknd .th .pick{margin-top:0}
+.wknd .in{grid-template-rows:auto 1fr;row-gap:16px}
+.wknd .th{grid-column:2;grid-row:1/3}
+.wknd .in>.btn{grid-column:1;grid-row:2;align-self:end}
+.wknd .wd{margin-bottom:0}
+.wd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.wd a{display:flex;flex-direction:column;align-items:center;padding:10px 4px 11px;border-radius:16px;background:#FBEDE8;border:1.5px solid var(--peach);color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.2;transition:background .15s,color .15s}
+.wd a b{font:600 26px "Cormorant Garamond",serif;line-height:1.1}
+.wd a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.wknd .btn{width:100%}
+.wknd ul{list-style:none;margin:0;padding:0}
+.wknd li{padding:11px 0;border-top:1px solid var(--line);color:var(--mute);font-size:15px;line-height:1.4}
+.wknd li:first-child{border-top:0;padding-top:0}
+.wknd li b{display:block;font:600 23px "Cormorant Garamond",serif;color:var(--ink)}
+.wknd .hint{margin-top:12px}
+@media (max-width:760px){
+ .wknd>img{aspect-ratio:4/3}
+ .wknd .in{grid-template-columns:minmax(0,1fr);gap:22px;padding:22px 18px 22px}
+ .wknd h2{font-size:31px}
+ .wknd .in{grid-template-rows:none;row-gap:18px}
+ .wknd .th,.wknd .in>.btn{grid-column:1;grid-row:auto}
+ .wknd ul{display:flex;flex-wrap:wrap;gap:7px}
+ .wknd li,.wknd li:first-child{border:1.5px solid var(--peach);border-radius:999px;padding:6px 13px}
+ .wknd li b{font-size:18px;line-height:1.2}
+ .wknd li>span{display:none}
+ .wknd .hint{margin-top:10px;font-size:13.5px}
+ .wd{gap:6px}.wd a{font-size:12px}.wd a b{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -230,7 +264,7 @@ section{padding:38px 0}
  <div>
   <div class="k"><span data-l="en">Goa season · 2027</span><span data-l="ru">Сезон в Гоа · 2027</span></div>
   <h1><span data-l="en">A month by the ocean <em>with Master Samdarshi</em></span><span data-l="ru">Месяц у&nbsp;океана <em>с&nbsp;Мастером Самдарши</em></span></h1>
-  <p class="lead" style="margin-top:14px"><span data-l="en">Satsangs, meditations and retreats — Palolem Beach, South Goa.</span><span data-l="ru">Сатсанги, медитации и ретриты — Палолем, Южный Гоа.</span></p>
+  <p class="lead" style="margin-top:14px"><span data-l="en">Satsangs, meditations and retreats&nbsp;— Palolem Beach, South Goa.</span><span data-l="ru">Сатсанги, медитации и ретриты&nbsp;— Палолем, Южный Гоа.</span></p>
   <div class="meta"><a class="mi" href="#place"><span class="md"><span data-l="en">from Jan 20</span><span data-l="ru">с 20 января</span></span><span class="pl"><span data-l="en">Village Utopia · Palolem</span><span data-l="ru">Village Utopia · Палолем</span></span></a><a class="mi" href="#retreats"><span class="md"><span data-l="en">from Jan 23</span><span data-l="ru">с 23 января</span></span><span class="pl"><span data-l="en">Retreats every weekend</span><span data-l="ru">Ретриты каждые выходные</span></span></a></div>
   <div class="row"><a class="btn" data-book data-en="Goa season (from Jan 20)" data-ru="сезон в Гоа (с 20 янв)" href="#contact"><span data-l="en">Book your place</span><span data-l="ru">Записаться</span></a><a class="btn ghost" href="#retreats"><span data-l="en">Retreat dates</span><span data-l="ru">Даты ретритов</span></a></div>
  </div>
@@ -247,23 +281,42 @@ section{padding:38px 0}
  </div>
 </div></div></section>
 
-<section id="retreats"><div class="wrap">
- <h2><span data-l="en">Weekend <em>retreats</em></span><span data-l="ru">Ретриты <em>по выходным</em></span></h2>
- <p class="lead"><span data-l="en">A retreat is time away from your ordinary life — a special time to give yourself peace and calm.</span><span data-l="ru">Ретрит — это время вдали от повседневной жизни, особое время, чтобы подарить себе покой и тишину.</span></p>
- <div class="rts">
-  <article class="rt card"><span class="badge"><span data-l="en">Jan 23–24</span><span data-l="ru">23–24 янв</span></span><h3><span data-l="en">No Mind</span><span data-l="ru">Вне ума</span></h3><p><span data-l="en">Let the endless chatter of the mind pour out through gibberish — and fall into deep, clear silence.</span><span data-l="ru">Выплесни бесконечную болтовню ума через джиббериш — и упади в глубокую, ясную тишину.</span></p><a class="btn" data-book data-en="No Mind Retreat, Goa (Jan 23–24)" data-ru="ретрит «Вне ума», Гоа (23–24 янв)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
-  <article class="rt card"><span class="badge"><span data-l="en">Jan 30–31</span><span data-l="ru">30–31 янв</span></span><h3><span data-l="en">Mystic Rose</span><span data-l="ru">Мистическая роза</span></h3><p><span data-l="en">Laughter, tears and silence. Let go of what you have been carrying for years and open the heart.</span><span data-l="ru">Смех, слёзы и тишина. Отпусти то, что носишь в себе годами, и открой сердце.</span></p><a class="btn" data-book data-en="Mystic Rose Retreat, Goa (Jan 30–31)" data-ru="ретрит «Мистическая роза», Гоа (30–31 янв)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
-  <article class="rt card"><span class="badge"><span data-l="en">Feb 6–7</span><span data-l="ru">6–7 фев</span></span><h3><span data-l="en">Om Retreat</span><span data-l="ru">Ом-ретрит</span></h3><p><span data-l="en">Chanting Om together — a vibration that quiets the mind and gathers your energy inside.</span><span data-l="ru">Звучание мантры Ом вместе — вибрация, которая успокаивает ум и собирает энергию внутри.</span></p><a class="btn" data-book data-en="Om Retreat, Goa (Feb 6–7)" data-ru="Ом-ретрит, Гоа (6–7 фев)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
-  <article class="rt card"><span class="badge"><span data-l="en">Feb 13–14</span><span data-l="ru">13–14 фев</span></span><h3><span data-l="en">Vipassana</span><span data-l="ru">Випассана</span></h3><p><span data-l="en">Watching the breath in silence. Learning to be a witness — of the body, thoughts and feelings.</span><span data-l="ru">Наблюдение за дыханием в тишине. Учимся быть свидетелем — тела, мыслей и чувств.</span></p><a class="btn" data-book data-en="Vipassana Retreat, Goa (Feb 13–14)" data-ru="Випассана-ретрит, Гоа (13–14 фев)" href="#contact"><span data-l="en">Book</span><span data-l="ru">Записаться</span></a></article>
+<section id="retreats"><div class="wrap"><div class="wknd card">
+ <img decoding="async" src="img/sat9.jpg" alt="" loading="lazy">
+ <div class="in">
+  <div>
+   <div class="k"><span data-l="en">Palolem · by the ocean</span><span data-l="ru">Палолем · у океана</span></div>
+   <h2><span data-l="en">Retreats<br><em>every weekend</em></span><span data-l="ru">Ретриты<br><em>каждые выходные</em></span></h2>
+   <p class="lead"><span data-l="en">Two days of meditation and silence with the Master.</span><span data-l="ru">Два дня медитаций и&nbsp;тишины рядом с&nbsp;Мастером.</span></p>
+   <p class="pick"><span data-l="en">Choose your weekend</span><span data-l="ru">Выбери свои выходные</span></p>
+   <div class="wd">
+     <a data-book data-en="retreat in Goa, Jan 23–24" data-ru="ретрит в Гоа 23–24 янв" href="#contact"><b>23–24</b><span data-l="en">Jan</span><span data-l="ru">января</span></a>
+     <a data-book data-en="retreat in Goa, Jan 30–31" data-ru="ретрит в Гоа 30–31 янв" href="#contact"><b>30–31</b><span data-l="en">Jan</span><span data-l="ru">января</span></a>
+     <a data-book data-en="retreat in Goa, Feb 6–7" data-ru="ретрит в Гоа 6–7 фев" href="#contact"><b>6–7</b><span data-l="en">Feb</span><span data-l="ru">февраля</span></a>
+     <a data-book data-en="retreat in Goa, Feb 13–14" data-ru="ретрит в Гоа 13–14 фев" href="#contact"><b>13–14</b><span data-l="en">Feb</span><span data-l="ru">февраля</span></a>
+   </div>
+  </div>
+  <div class="th">
+   <p class="pick"><span data-l="en">What may be waiting for you</span><span data-l="ru">Что тебя может ждать</span></p>
+   <ul>
+     <li><b><span data-l="en">Transformation retreat</span><span data-l="ru">Трансформационный ретрит</span></b><span data-l="en">let go of what has been weighing you down</span><span data-l="ru">отпустить то, что давно тянет вниз</span></li>
+     <li><b><span data-l="en">No Mind</span><span data-l="ru">Вне ума</span></b><span data-l="en">pour out the chatter of the mind and fall into silence</span><span data-l="ru">выплеснуть болтовню ума и упасть в тишину</span></li>
+     <li><b><span data-l="en">Mystic Rose</span><span data-l="ru">Мистическая роза</span></b><span data-l="en">laughter, tears and an open heart</span><span data-l="ru">смех, слёзы и открытое сердце</span></li>
+     <li><b><span data-l="en">Om Retreat</span><span data-l="ru">Ом-ретрит</span></b><span data-l="en">a mantra that calms and gathers you</span><span data-l="ru">мантра, которая успокаивает и собирает</span></li>
+     <li><b><span data-l="en">Vipassana</span><span data-l="ru">Випассана</span></b><span data-l="en">breath, silence, the witness</span><span data-l="ru">дыхание, тишина, свидетель</span></li>
+   </ul>
+   <p class="hint"><span data-l="en">Themes will be announced closer to the dates.</span><span data-l="ru">Темы объявим ближе к датам.</span></p>
+  </div>
+  <a class="btn" data-book data-en="a weekend retreat in Goa" data-ru="ретрит выходного дня в Гоа" href="#contact"><span data-l="en">Join a retreat</span><span data-l="ru">Записаться на ретрит</span></a>
  </div>
-</div></section>
+</div></div></section>
 
 <section id="satsang"><div class="wrap"><div class="split card rev">
  <img decoding="async" src="img/n4.jpg" alt="" loading="lazy">
  <div class="in">
   <h2><span data-l="en">What is <em>satsang</em></span><span data-l="ru">Что такое <em>сатсанг</em></span></h2>
-  <p class="lead"><span data-l="en">Satsang is a meeting with the Master. You can ask him any question and simply be in his energy field.</span><span data-l="ru">Сатсанг — это встреча с Мастером. Можно задать ему любой вопрос и просто побыть в его энергетическом поле.</span></p>
-  <blockquote class="q"><span data-l="en">“Meditation is simply the art of slipping out of the continuous chatter of the mind.”</span><span data-l="ru">«Медитация — это искусство выскользнуть из непрерывной болтовни ума».</span></blockquote>
+  <p class="lead"><span data-l="en">Satsang is a meeting with the Master. You can ask him any question and simply be in his energy field.</span><span data-l="ru">Сатсанг&nbsp;— это встреча с Мастером. Можно задать ему любой вопрос и просто побыть в его энергетическом поле.</span></p>
+  <blockquote class="q"><span data-l="en">“Meditation is simply the art of slipping out of the continuous chatter of the mind.”</span><span data-l="ru">«Медитация&nbsp;— это искусство выскользнуть из непрерывной болтовни ума».</span></blockquote>
  </div>
 </div></div></section>
 
@@ -274,7 +327,7 @@ section{padding:38px 0}
   <a class="btn ghost sm" href="https://maps.app.goo.gl/QxYj9ez5cQFMrWnq5?g_st=it" target="_blank" rel="noopener"><span data-l="en">Open on the map</span><span data-l="ru">Открыть на карте</span></a>
  </div></div>
  <div class="mos">
-  <img decoding="async" class="big" src="img/sat9.jpg" alt="" loading="lazy"><img decoding="async" src="img/sat7.jpg" alt="" loading="lazy"><img decoding="async" src="img/sat3.jpg" alt="" loading="lazy"><img decoding="async" src="img/s1.jpg" alt="" loading="lazy" style="object-position:30% 50%"><img decoding="async" src="img/n2.jpg" alt="" loading="lazy">
+  <img decoding="async" src="img/s1.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img decoding="async" src="img/sat3.jpg" alt="" loading="lazy"><img decoding="async" src="img/sat7.jpg" alt="" loading="lazy"><img decoding="async" src="img/n2.jpg" alt="" loading="lazy">
  </div>
 </div></section>
 
@@ -283,7 +336,7 @@ section{padding:38px 0}
  <div class="in">
   <h2><span data-l="en">Daily <em>schedule</em></span><span data-l="ru">Ежедневное <em>расписание</em></span></h2>
   <p class="hint" style="margin:0 0 6px"><span data-l="en">Every day except Tuesday and Wednesday.</span><span data-l="ru">Каждый день, кроме вторника и среды.</span></p>
-  <ul class="day"><li><span class="tm">9:00</span><span class="tx"><span data-l="en">Breakfast</span><span data-l="ru">Завтрак</span></span></li><li><span class="tm">10:00</span><span class="tx"><span data-l="en">Satsang with Master Samdarshi — questions and answers, talks about meditation</span><span data-l="ru">Сатсанг с Мастером Самдарши — вопросы-ответы, беседы о медитации</span></span></li><li><span class="tm">12:30</span><span class="tx"><span data-l="en">Dance meditation — free movement and self-expression</span><span data-l="ru">Танцевальная медитация — свободное движение и выражение себя</span></span></li><li><span class="tm">14:00</span><span class="tx"><span data-l="en">Shared lunch with the Master</span><span data-l="ru">Совместный обед с Мастером</span></span></li><li><span class="tm">16:30</span><span class="tx"><span data-l="en">Kundalini meditation</span><span data-l="ru">Кундалини медитация</span></span></li></ul>
+  <ul class="day"><li><span class="tm">9:00</span><span class="tx"><span data-l="en">Breakfast</span><span data-l="ru">Завтрак</span></span></li><li><span class="tm">10:00</span><span class="tx"><span data-l="en">Satsang with Master Samdarshi&nbsp;— questions and answers, talks about meditation</span><span data-l="ru">Сатсанг с Мастером Самдарши&nbsp;— вопросы-ответы, беседы о медитации</span></span></li><li><span class="tm">12:30</span><span class="tx"><span data-l="en">Dance meditation&nbsp;— free movement and self-expression</span><span data-l="ru">Танцевальная медитация&nbsp;— свободное движение и выражение себя</span></span></li><li><span class="tm">14:00</span><span class="tx"><span data-l="en">Shared lunch with the Master</span><span data-l="ru">Совместный обед с Мастером</span></span></li><li><span class="tm">16:30</span><span class="tx"><span data-l="en">Kundalini meditation</span><span data-l="ru">Кундалини медитация</span></span></li></ul>
  </div>
 </div></div></section>
 
