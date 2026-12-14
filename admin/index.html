@@ -326,7 +326,7 @@ ol time{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}ol .c{font-
       var ol = el('ol');
       s.ev.forEach(function (e) {
         if (e.g === 'leave') return;
-        var page = e.p === 'Гоа' ? L('Гоа', 'Goa') : L('Ришикеш', 'Rishikesh');
+        var page = e.p === 'Гоа' ? L('Гоа', 'Goa') : e.p === 'Статьи' ? L('О Мастере и сатсанге', 'About the Master') : L('Ришикеш', 'Rishikesh');
         var text = e.t === 'view' ? L('Открыта страница «', 'Opened the page “') + page + L('»', '”') : e.g === 'sec' ? L('Долистано до: ', 'Scrolled to: ') + tr(e.n) : L('Нажато: ', 'Pressed: ') + nm(e.n);
         add(ol, add(el('li'), el('time', clock(e.ts)), el('span', text, isClick(e) ? 'c' : '')));
       });

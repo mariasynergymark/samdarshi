@@ -9,7 +9,7 @@
     if (!visitor) { visitor = Math.random().toString(36).slice(2, 12); localStorage.setItem('sv', visitor); }
   } catch (e) { visitor = 'x'; }
 
-  var page = /^\/goa/.test(location.pathname) ? 'Гоа' : 'Главная';
+  var page = /^\/goa/.test(location.pathname) ? 'Гоа' : /^\/(master|satsang)/.test(location.pathname) ? 'Статьи' : 'Главная';
   var source = 'прямой заход';
   try {
     var utm = new URLSearchParams(location.search).get('utm_source');
