@@ -219,7 +219,6 @@ section{padding:38px 0}
 @media (max-width:600px){#place .btn{width:100%}}
 /* ретриты: одна плашка */
 .wknd{overflow:hidden;border:2px solid var(--peach);box-shadow:0 18px 40px rgba(203,124,102,.2)}
-.wknd>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 75%}
 .wknd .in{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;padding:30px}
 .wknd .lead{margin-top:6px}
 .wknd .pick{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:22px 0 10px}
@@ -239,7 +238,6 @@ section{padding:38px 0}
 .wknd li b{display:block;font:600 23px "Cormorant Garamond",serif;color:var(--ink)}
 .wknd .hint{margin-top:12px}
 @media (max-width:760px){
- .wknd>img{aspect-ratio:4/3}
  .wknd .in{grid-template-columns:minmax(0,1fr);gap:22px;padding:22px 18px 22px}
  .wknd h2{font-size:31px}
  .wknd .in{grid-template-rows:none;row-gap:18px}
@@ -251,6 +249,15 @@ section{padding:38px 0}
  .wknd .hint{margin-top:10px;font-size:13.5px}
  .wd{gap:6px}.wd a{font-size:12px}.wd a b{font-size:22px}
 }
+.mi.hot{justify-content:center;background:linear-gradient(135deg,#C25A43 0,#E47A5C 100%);border:0;box-shadow:0 12px 28px rgba(194,90,67,.45);padding:16px 18px}
+.mi.hot .md{white-space:normal;color:#fff;font-size:31px;font-weight:700;line-height:1.02;text-wrap:balance}
+@media (max-width:600px){.mi.hot{padding:18px 16px;text-align:center}.mi.hot .md{font-size:30px}}
+/* без фото: тёплая шапка */
+.wknd{background:linear-gradient(180deg,#FDF1EC 0,#FFFFFF 55%)}
+.wknd .in>div:first-child h2{font-size:46px;line-height:1.02}
+.wknd .in>div:first-child h2 em{color:#C25A43}
+.wknd .wd a{background:#fff}.wknd .wd a:hover{background:var(--ink)}
+@media (max-width:760px){.wknd .in>div:first-child h2{font-size:39px}}
 </style>
 </head>
 <body>
@@ -265,7 +272,7 @@ section{padding:38px 0}
   <div class="k"><span data-l="en">Goa season · 2027</span><span data-l="ru">Сезон в Гоа · 2027</span></div>
   <h1><span data-l="en">A month by the ocean <em>with Master Samdarshi</em></span><span data-l="ru">Месяц у&nbsp;океана <em>с&nbsp;Мастером Самдарши</em></span></h1>
   <p class="lead" style="margin-top:14px"><span data-l="en">Satsangs, meditations and retreats&nbsp;— Palolem Beach, South Goa.</span><span data-l="ru">Сатсанги, медитации и ретриты&nbsp;— Палолем, Южный Гоа.</span></p>
-  <div class="meta"><a class="mi" href="#place"><span class="md"><span data-l="en">from Jan 20</span><span data-l="ru">с 20 января</span></span><span class="pl"><span data-l="en">Village Utopia · Palolem</span><span data-l="ru">Village Utopia · Палолем</span></span></a><a class="mi" href="#retreats"><span class="md"><span data-l="en">from Jan 23</span><span data-l="ru">с 23 января</span></span><span class="pl"><span data-l="en">Retreats every weekend</span><span data-l="ru">Ретриты каждые выходные</span></span></a></div>
+  <div class="meta"><a class="mi" href="#place"><span class="md"><span data-l="en">from Jan 20</span><span data-l="ru">с 20 января</span></span><span class="pl"><span data-l="en">Village Utopia · Palolem</span><span data-l="ru">Village Utopia · Палолем</span></span></a><a class="mi hot" href="#retreats"><span class="md"><span data-l="en">Retreats every weekend</span><span data-l="ru">Ретриты каждые выходные</span></span></a></div>
   <div class="row"><a class="btn" data-book data-en="Goa season (from Jan 20)" data-ru="сезон в Гоа (с 20 янв)" href="#contact"><span data-l="en">Book your place</span><span data-l="ru">Записаться</span></a><a class="btn ghost" href="#retreats"><span data-l="en">Retreat dates</span><span data-l="ru">Даты ретритов</span></a></div>
  </div>
  <figure><img decoding="async" src="img/hero.jpg" alt="Sangha in Goa" fetchpriority="high" style="object-position:50% 60%"></figure>
@@ -282,7 +289,6 @@ section{padding:38px 0}
 </div></div></section>
 
 <section id="retreats"><div class="wrap"><div class="wknd card">
- <img decoding="async" src="img/sat9.jpg" alt="" loading="lazy">
  <div class="in">
   <div>
    <div class="k"><span data-l="en">Palolem · by the ocean</span><span data-l="ru">Палолем · у океана</span></div>
@@ -311,26 +317,6 @@ section{padding:38px 0}
  </div>
 </div></div></section>
 
-<section id="satsang"><div class="wrap"><div class="split card rev">
- <img decoding="async" src="img/n4.jpg" alt="" loading="lazy">
- <div class="in">
-  <h2><span data-l="en">What is <em>satsang</em></span><span data-l="ru">Что такое <em>сатсанг</em></span></h2>
-  <p class="lead"><span data-l="en">Satsang is a meeting with the Master. You can ask him any question and simply be in his energy field.</span><span data-l="ru">Сатсанг&nbsp;— это встреча с Мастером. Можно задать ему любой вопрос и просто побыть в его энергетическом поле.</span></p>
-  <blockquote class="q"><span data-l="en">“Meditation is simply the art of slipping out of the continuous chatter of the mind.”</span><span data-l="ru">«Медитация&nbsp;— это искусство выскользнуть из непрерывной болтовни ума».</span></blockquote>
- </div>
-</div></div></section>
-
-<section id="place"><div class="wrap">
- <h2><span data-l="en">Our space <em>in Goa</em></span><span data-l="ru">Наше пространство <em>в Гоа</em></span></h2>
- <div class="adrc card"><div class="in addrrow">
-  <div class="addr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Village Utopia Cottages</b><br>Tropical Paradise, Palolem Beach</span></div>
-  <a class="btn ghost sm" href="https://maps.app.goo.gl/QxYj9ez5cQFMrWnq5?g_st=it" target="_blank" rel="noopener"><span data-l="en">Open on the map</span><span data-l="ru">Открыть на карте</span></a>
- </div></div>
- <div class="mos">
-  <img decoding="async" src="img/s1.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img decoding="async" src="img/sat3.jpg" alt="" loading="lazy"><img decoding="async" src="img/sat7.jpg" alt="" loading="lazy"><img decoding="async" src="img/n2.jpg" alt="" loading="lazy">
- </div>
-</div></section>
-
 <section id="schedule"><div class="wrap"><div class="split card">
  <img decoding="async" src="img/dance.jpg" alt="" loading="lazy" style="object-position:40% 30%">
  <div class="in">
@@ -345,6 +331,26 @@ section{padding:38px 0}
 <section id="sangha" class="tight"><div class="wrap">
  <div class="atm"><img decoding="async" src="img/hug1.jpg" alt="" loading="lazy"><img decoding="async" src="img/hug3.jpg" alt="" loading="lazy" style="object-position:40% 40%"><img decoding="async" src="img/hug4.jpg" alt="" loading="lazy" style="object-position:50% 30%"><img decoding="async" src="img/hug5.jpg" alt="" loading="lazy"></div>
 </div></section>
+
+<section id="place"><div class="wrap">
+ <h2><span data-l="en">Our space <em>in Goa</em></span><span data-l="ru">Наше пространство <em>в Гоа</em></span></h2>
+ <div class="adrc card"><div class="in addrrow">
+  <div class="addr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Village Utopia Cottages</b><br>Tropical Paradise, Palolem Beach</span></div>
+  <a class="btn ghost sm" href="https://maps.app.goo.gl/QxYj9ez5cQFMrWnq5?g_st=it" target="_blank" rel="noopener"><span data-l="en">Open on the map</span><span data-l="ru">Открыть на карте</span></a>
+ </div></div>
+ <div class="mos">
+  <img decoding="async" src="img/s1.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img decoding="async" src="img/sat3.jpg" alt="" loading="lazy"><img decoding="async" src="img/sat7.jpg" alt="" loading="lazy"><img decoding="async" src="img/n2.jpg" alt="" loading="lazy">
+ </div>
+</div></section>
+
+<section id="satsang"><div class="wrap"><div class="split card rev">
+ <img decoding="async" src="img/n4.jpg" alt="" loading="lazy">
+ <div class="in">
+  <h2><span data-l="en">What is <em>satsang</em></span><span data-l="ru">Что такое <em>сатсанг</em></span></h2>
+  <p class="lead"><span data-l="en">Satsang is a meeting with the Master. You can ask him any question and simply be in his energy field.</span><span data-l="ru">Сатсанг&nbsp;— это встреча с Мастером. Можно задать ему любой вопрос и просто побыть в его энергетическом поле.</span></p>
+  <blockquote class="q"><span data-l="en">“Meditation is simply the art of slipping out of the continuous chatter of the mind.”</span><span data-l="ru">«Медитация&nbsp;— это искусство выскользнуть из непрерывной болтовни ума».</span></blockquote>
+ </div>
+</div></div></section>
 
 <section id="birthday"><div class="wrap"><div class="first card bday">
  <img decoding="async" src="img/bday.jpg" alt="" loading="lazy">
